@@ -182,7 +182,7 @@ This article makes three contributions.
 \section{Related Work}
 \label{sec:related}
 \emph{Multi-provider UTM and distributed authorization.}
-Unmanned aircraft system traffic management (UTM) and U-space architectures standardize operational-intent sharing and strategic conflict management across service suppliers~\cite{faaConops,uspace2021,interussDSS}. Recent T-ITS studies formalize spatial-temporal geofence deconfliction~\cite{stevens2021}, strategic conflict optimization~\cite{tang2023}, and integrated demand--capacity balancing with tactical deconfliction~\cite{chen2024}, all of which depend on accurate airspace-reservation counts. At the credential layer, proof-of-possession mechanisms authenticate key ownership~\cite{rfc9449}, while preventing double-activation across independent providers conventionally requires replicated consensus~\cite{raft2014}, trusted monotonic counters~\cite{trinc2009}, or distributed rollback protection~\cite{rote2017}. We analyze the synchronization gap where neither online cross-provider locks nor operator-controlled trusted state are assumed, tracing each activation from the provider log to physical corridor entry.
+Unmanned aircraft system traffic management (UTM) and U-space architectures standardize operational-intent sharing and strategic conflict management across service suppliers~\cite{faaConops,uspace2021,interussDSS}. Recent T-ITS studies formalize spatial-temporal geofence deconfliction~\cite{stevens2021}, strategic conflict optimization~\cite{tang2023}, and integrated demand--capacity balancing with tactical deconfliction~\cite{chen2024}, all of which depend on accurate airspace-reservation counts. At the credential layer, proof-of-possession mechanisms authenticate key ownership~\cite{rfc9449}, while preventing double-activation across independent providers conventionally requires replicated consensus~\cite{raft2014}, trusted monotonic counters~\cite{trinc2009}, or distributed rollback protection~\cite{rote2017}; even masked hardware implementations remain sensitive to correlated physical side-channel leakage when noise independence is only partially certified~\cite{xie2026pilingup}. We analyze the synchronization gap where neither online cross-provider locks nor operator-controlled trusted state are assumed, tracing each activation from the provider log to physical corridor entry.
 
 \emph{Quantum tokens and noise-tolerant verification.}
 Conjugate coding introduced unforgeable quantum notes~\cite{wiesner1983}, and Molina, Vidick, and Watrous established the tight zero-error bound \((3/4+\sqrt{2}/8)^n\) for classical-challenge verification~\cite{molina2013}, closely related to BB84 monogamy-of-entanglement games~\cite{tomamichel2013}. Pastawski \emph{et al.}~\cite{pastawski2012} introduced noise-tolerant classically verifiable quantum tickets, while Amiri and Arrazola~\cite{amiri2017} achieved near-optimal error tolerance using hidden-matching retrieval games. Optical implementations have demonstrated practical quantum-money verification~\cite{bozzio2018,bozzio2019}, memoryless relativistic quantum tokens~\cite{kent2022}, multi-photon side-channel analyses~\cite{bozzio2021}, and quantum-digital payments~\cite{schiansky2023}, alongside subsecond optical-memory demonstrations~\cite{hsiao2018,wang2021}. Here, we derive a finite-size binomial bound against coherent attacks with separate erasure and bit-error budgets for BB84 verification and compose it with durable at-most-once execution~\cite{rifl2015} and avionics safety enforcement.
@@ -745,7 +745,7 @@ Thus for every output $o$, the unnormalized accepting operator satisfies $Q_o\pr
 Averaging over $D$ proves \eqref{eq:pooled}. Binomial thinning at $h=0$ gives error parameter $r/2=1-\beta$. The binomial Chernoff inequality then gives \eqref{eq:bnk}.\hfill$\square$
 
 \IEEEtriggeratref{37}
-\begin{thebibliography}{44}
+\begin{thebibliography}{45}
 \providecommand{\url}[1]{#1}
 \csname url@samestyle\endcsname
 \providecommand{\newblock}{\relax}
@@ -1067,6 +1067,13 @@ G.~Damigos, T.~Lindgren, and G.~Nikolakopoulos, ``Toward {5G} edge computing
 S.~Balachandran, A.~Narkawicz, C.~Mu\~noz, and M.~Consiglio,
 ``A geofence violation prevention mechanism for small UAS,''
 in \emph{Proc. ICAS}, 2018.
+
+\bibitem{xie2026pilingup}
+\BIBentryALTinterwordspacing
+S.~Xie, ``The piling-up lemma under limited independence: Sharp leakage bounds
+  for {Boolean} masking,'' Cryptology ePrint Archive, Paper 2026/3359, 2026.
+  [Online]. Available: \url{https://eprint.iacr.org/2026/3359}
+\BIBentrySTDinterwordspacing
 
 \end{thebibliography}
 
