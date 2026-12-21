@@ -47,16 +47,18 @@
 \title{Deadline-Constrained Exclusive Corridor Admission for UAVs: Quantum Authorization and Recoverability-Aware Avionics}
 \ifanonymous
 \author{Anonymous Authors}
-\markboth{IEEE Transactions on Automation Science and Engineering}%
-{Anonymous Authors: Deadline-Constrained Exclusive Corridor Admission for UAVs}
+% Uncomment journal running header for IEEE T-ASE submission:
+% \markboth{IEEE Transactions on Automation Science and Engineering}%
+% {Anonymous Authors: Deadline-Constrained Exclusive Corridor Admission for UAVs}
 \else
 \author{Sicheng~Xie, Yuanrui~Guo, Yiming~You, and Yuqi~Zhang% <-this % stops a space
 \thanks{Sicheng Xie is with the School of Computing and Data Science, The University of Hong Kong, Pokfulam Road, Hong Kong, and with InQuantum (e-mail: sicheng.xie@connect.hku.hk). The authors declare that this industry affiliation did not influence the modeling, analysis, or reported verification results.}% <-this % stops a space
-\thanks{Yuanrui Guo is with the Institute of Precision Guidance and Control, Northwestern Polytechnical University, Xi'an, China.}% <-this % stops a space
+\thanks{Yuanrui Guo is with the Institute of Precision Guidance and Control, Northwestern Polytechnical University, Xi'an, China (e-mail: gyrguo108@gmail.com). (Corresponding author: Yuanrui Guo.)}% <-this % stops a space
 \thanks{Yiming You is with the Department of Computer Science, Royal Holloway University of London, Surrey, TW20 0EX, UK.}% <-this % stops a space
 \thanks{Yuqi Zhang is an independent researcher.}}
-\markboth{IEEE Transactions on Automation Science and Engineering}%
-{Xie \MakeLowercase{\textit{et al.}}: Deadline-Constrained Exclusive Corridor Admission for UAVs}
+% Uncomment journal running header for IEEE T-ASE submission:
+% \markboth{IEEE Transactions on Automation Science and Engineering}%
+% {Xie \MakeLowercase{\textit{et al.}}: Deadline-Constrained Exclusive Corridor Admission for UAVs}
 \fi
 \maketitle
 
@@ -67,7 +69,7 @@ An unmanned aerial vehicle approaching a controlled corridor may have to commit 
 \begin{IEEEpractitioners}
 When multiple air-traffic service providers share control over a restricted drone corridor, an approaching aircraft may reach its last safe braking point before the providers finish coordinating online. When providers communicate reliably and quickly, a conventional digital credential that grants one provider priority and lets it issue a signed release to the other is simpler and sufficient. When a communication outage prevents that release from arriving in time, presenting a single-use quantum token on the ground allows either provider to verify and authorize entry locally without relying on tamper-resistant hardware held by the operator.
 
-Crucially, the aircraft carries no quantum hardware and requires no optical air-to-ground link: copy resistance is settled on the ground, only a standard signed classical permit crosses the radio link, and an onboard flight controller checks stopping clearance every 50 ms, logs revocation in persistent memory to block replayed permits, and verifies that position uncertainty fits the entry zone before proceeding. Practical deployment currently faces two main hurdles: laboratory optical-memory losses still exceed the modeled loss budget, and the flight analysis assumes scalar motion pending six-degree-of-freedom autopilot and wind-disturbance validation. Beyond drone corridors, the same decoupled design can extend to multi-operator port cranes, warehouse robotics, and autonomous rail or maritime handoffs where physical stopping deadlines outpace network consensus.
+Crucially, the aircraft carries no quantum hardware and requires no optical air-to-ground link: copy resistance is settled on the ground, only a signed classical permit crosses the radio link, and an onboard flight controller checks stopping clearance every 50 ms, logs revocation in persistent memory to block replays, and verifies that position uncertainty fits the entry zone. Practical deployment still faces two hurdles: laboratory optical-memory losses exceed the modeled budget, and the flight analysis assumes scalar motion pending six-degree-of-freedom autopilot and wind validation. Beyond drone corridors, this decoupled design extends to multi-operator port cranes, warehouse robotics, and autonomous rail or maritime handoffs where braking deadlines outpace network consensus.
 \end{IEEEpractitioners}
 
 \begin{IEEEkeywords}
@@ -1148,13 +1150,13 @@ S.~Xie, ``The piling-up lemma under limited independence: Sharp leakage bounds
   \ifanonymous
     Anonymous Authors
   \else
-Sicheng Xie\textsuperscript{1,2}, Yuanrui Guo\textsuperscript{3}, Yiming You\textsuperscript{4}, and Yuqi Zhang\textsuperscript{5}\\[2mm]
+Sicheng Xie\textsuperscript{1,2}, Yuanrui Guo\textsuperscript{3,*}, Yiming You\textsuperscript{4}, and Yuqi Zhang\textsuperscript{5}\\[2mm]
 \small\textsuperscript{1}School of Computing and Data Science, The University of Hong Kong,\\\small Pokfulam Road, Hong Kong\\
 \small\textsuperscript{2}InQuantum\\
 \small\textsuperscript{3}Institute of Precision Guidance and Control,\\\small Northwestern Polytechnical University, Xi'an, China\\
 \small\textsuperscript{4}Department of Computer Science, Royal Holloway University of London, Surrey, TW20 0EX, UK\\
 \small\textsuperscript{5}Independent Researcher\\
-\small\href{mailto:sicheng.xie@connect.hku.hk}{sicheng.xie@connect.hku.hk}
+\small\textsuperscript{*}Corresponding author: \href{mailto:gyrguo108@gmail.com}{gyrguo108@gmail.com}
 \fi
 \end{center}
 
