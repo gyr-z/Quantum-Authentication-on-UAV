@@ -1,10 +1,15 @@
 % !TeX program = pdflatex
 \RequirePackage{fix-cm}
-\documentclass[journal]{IEEEtran}
+\documentclass[letterpaper,journal]{IEEEtran}
 \usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,amsthm}
-\usepackage{graphicx,booktabs,array,tabularx}
+\usepackage{amsmath,amsfonts,amssymb,amsthm}
+\usepackage{array}
+\usepackage{textcomp}
+\usepackage{stfloats}
+\usepackage{url}
+\usepackage{graphicx}
 \usepackage{cite}
+\usepackage{booktabs,tabularx}
 \usepackage{xcolor}
 \usepackage{helvet}
 \usepackage{tikz,longtable,enumitem}
@@ -12,9 +17,13 @@
 \usepackage[pass]{geometry}
 \usepackage[hidelinks]{hyperref}
 \urlstyle{same}
+\hyphenation{op-tical net-works semi-conduc-tor IEEE-Xplore}
 \newtheorem{proposition}{Proposition}
 \newtheorem{corollary}{Corollary}
 \newtheorem{lemma}{Lemma}
+\newenvironment{IEEEpractitioners}{%
+  \normalfont\small\textit{\textbf{Note to Practitioners}}---\ignorespaces
+}{\vspace{1.34ex}\par\normalfont\normalsize}
 \newcommand{\Prb}{\operatorname{Pr}}
 \newcommand{\qmt}{\textsc{QMT}}
 \newcommand{\SafeEntry}{\mathsf{ENTRY}}
@@ -38,12 +47,16 @@
 \title{Deadline-Constrained Exclusive Corridor Admission for UAVs: Quantum Authorization and Recoverability-Aware Avionics}
 \ifanonymous
 \author{Anonymous Authors}
+\markboth{IEEE Transactions on Automation Science and Engineering}%
+{Anonymous Authors: Deadline-Constrained Exclusive Corridor Admission for UAVs}
 \else
-\author{Sicheng~Xie, Yuanrui~Guo, Yiming~You, and Yuqi~Zhang%
-\thanks{Sicheng Xie is with the School of Computing and Data Science, The University of Hong Kong, Pokfulam Road, Hong Kong, and with InQuantum (e-mail: sicheng.xie@connect.hku.hk). The authors declare that this industry affiliation did not influence the modeling, analysis, or reported verification results.}%
-\thanks{Yuanrui Guo is with the Institute of Precision Guidance and Control, Northwestern Polytechnical University, Xi'an, China.}%
-\thanks{Yiming You is with the Department of Computer Science, Royal Holloway University of London, Surrey, TW20 0EX, UK.}%
-\thanks{Yuqi Zhang is with the University of Bristol, Bristol, BS8 1UJ, UK.}}
+\author{Sicheng~Xie, Yuanrui~Guo, Yiming~You, and Yuqi~Zhang% <-this % stops a space
+\thanks{Sicheng Xie is with the School of Computing and Data Science, The University of Hong Kong, Pokfulam Road, Hong Kong, and with InQuantum (e-mail: sicheng.xie@connect.hku.hk). The authors declare that this industry affiliation did not influence the modeling, analysis, or reported verification results.}% <-this % stops a space
+\thanks{Yuanrui Guo is with the Institute of Precision Guidance and Control, Northwestern Polytechnical University, Xi'an, China.}% <-this % stops a space
+\thanks{Yiming You is with the Department of Computer Science, Royal Holloway University of London, Surrey, TW20 0EX, UK.}% <-this % stops a space
+\thanks{Yuqi Zhang is an independent researcher.}}
+\markboth{IEEE Transactions on Automation Science and Engineering}%
+{Xie \MakeLowercase{\textit{et al.}}: Deadline-Constrained Exclusive Corridor Admission for UAVs}
 \fi
 \maketitle
 
@@ -51,10 +64,11 @@
 An unmanned aerial vehicle approaching a controlled corridor may have to commit to braking before two service providers can reconcile a reservation. We ask how often either provider can admit the aircraft while limiting duplicate starts during a communication outage. For copyable credentials, we bound the lower of the two entry probabilities by coupling isolated presentations to a concurrent attack. The bound depends on the fraction of approaches for which even the earliest permit is useful. We then analyze a ground-based quantum token with separate erasure and error budgets and a classical flight controller that checks stopping distance, revocation state and position uncertainty. Under a one-percent duplicate-start budget and a common flight and transport model, the classical admission ceiling is 19.81\%. The corresponding lower bound for the quantum protocol rounds to 30.88\% in that model. A paired simulation gives 31.15\%. With reliable communication, randomized classical priority can instead give higher availability. A signed software replay also shows that propagating both velocity bounds through the navigation interval avoids geometric refusals without widening the corridor. These results identify when the time available for coordination changes the choice of authorization mechanism.
 \end{abstract}
 
-\noindent\textbf{Note to Practitioners---}%
-When providers can coordinate promptly, an operator can use a classical credential that gives one provider priority. To let the other provider act, the priority provider first gives up its own right to start and sends a signed release confirming that decision. If the release cannot arrive before the aircraft must brake, a quantum token presented on the ground can improve admission at the less available provider under the conditions studied here.
+\begin{IEEEpractitioners}
+When multiple air-traffic service providers share control over a restricted drone corridor, an approaching aircraft may reach its last safe braking point before the providers finish coordinating online. When providers communicate reliably and quickly, a conventional digital credential that grants one provider priority and lets it issue a signed release to the other is simpler and sufficient. When a communication outage prevents that release from arriving in time, presenting a single-use quantum token on the ground allows either provider to verify and authorize entry locally without relying on tamper-resistant hardware held by the operator.
 
-The aircraft needs no quantum hardware. Copy resistance is enforced on the ground between the operator's photonic terminal and the chosen service provider, so only a signed classical start proof crosses the air--ground link while an onboard persistent revocation counter blocks replayed permits. Its controller checks stopping clearance every 50 ms and records revocation in persistent storage. Before committing to entry, it also checks whether the expected position uncertainty fits the corridor. Deployment requires validated bounds on navigation error, speed and actuator response.\par
+Crucially, the aircraft carries no quantum hardware and requires no optical air-to-ground link: copy resistance is settled on the ground, only a standard signed classical permit crosses the radio link, and an onboard flight controller checks stopping clearance every 50 ms, logs revocation in persistent memory to block replayed permits, and verifies that position uncertainty fits the entry zone before proceeding. Practical deployment currently faces two main hurdles: laboratory optical-memory losses still exceed the modeled loss budget, and the flight analysis assumes scalar motion pending six-degree-of-freedom autopilot and wind-disturbance validation. Beyond drone corridors, the same decoupled design can extend to multi-operator port cranes, warehouse robotics, and autonomous rail or maritime handoffs where physical stopping deadlines outpace network consensus.
+\end{IEEEpractitioners}
 
 \begin{IEEEkeywords}
 Unmanned aerial vehicles, quantum tokens, distributed authorization, runtime assurance, geofencing.
@@ -730,7 +744,7 @@ These results also clarify our position in the broader trust and exclusivity des
 
 Switching providers after a failed measurement would require a recovery protocol for a consumed token. The flight results depend on scalar motion, bounded sensing and braking, and an uncompromised protected endpoint. Six-degree-of-freedom autopilot tests, wind disturbances, target-platform worst-case execution times and power-loss recovery remain unvalidated. Within these limits, the useful start deadline supplies a common measure for comparing distributed authorization with recoverable flight control.
 
-\section*{Appendix: Proof of Proposition~\ref{prop:threshold}}
+{\appendix[Proof of Proposition~\ref{prop:threshold}]
 Fix both challenge strings and a complete reported output, including both masks. Ignore agreeing challenges and coordinates erased by either verifier. At least $m'=(D-2h)_+$ conflicts remain. Retain any $m'$ of them. Joint acceptance implies at most $2k$ errors on that subset. On each conflict, exactly one basis matches. For fixed answers $u,v$ to opposite challenges $x,y$ the normalized success and error operators are
 \[
  S=(P_{xu}+P_{yv})/2,\qquad E=I-S,
@@ -744,7 +758,7 @@ Thus for every output $o$, the unnormalized accepting operator satisfies $Q_o\pr
  \le 2^{-n}f_0\operatorname{Tr}\Big(\sum_o M_o\Big)
  = f_0.
 \]
-Averaging over $D$ proves \eqref{eq:pooled}. Binomial thinning at $h=0$ gives error parameter $r/2=1-\beta$. The binomial Chernoff inequality then gives \eqref{eq:bnk}.\hfill$\square$
+Averaging over $D$ proves \eqref{eq:pooled}. Binomial thinning at $h=0$ gives error parameter $r/2=1-\beta$. The binomial Chernoff inequality then gives \eqref{eq:bnk}.\hfill$\square$}
 
 \IEEEtriggeratref{29}
 \begin{thebibliography}{45}
@@ -1079,6 +1093,20 @@ S.~Xie, ``The piling-up lemma under limited independence: Sharp leakage bounds
 
 \end{thebibliography}
 
+% --- Author Biographies (uncomment and complete for camera-ready submission) ---
+% \begin{IEEEbiographynophoto}{Sicheng Xie}
+% is with the School of Computing and Data Science, The University of Hong Kong, Hong Kong, and with InQuantum.
+% \end{IEEEbiographynophoto}
+% \begin{IEEEbiographynophoto}{Yuanrui Guo}
+% is with the Institute of Precision Guidance and Control, Northwestern Polytechnical University, Xi'an, China.
+% \end{IEEEbiographynophoto}
+% \begin{IEEEbiographynophoto}{Yiming You}
+% is with the Department of Computer Science, Royal Holloway University of London, Surrey, UK.
+% \end{IEEEbiographynophoto}
+% \begin{IEEEbiographynophoto}{Yuqi Zhang}
+% is an independent researcher.
+% \end{IEEEbiographynophoto}
+
 % --- Supplementary Material ---
 \clearpage
 \newgeometry{left=23mm,right=23mm,top=23mm,bottom=23mm}
@@ -1090,6 +1118,9 @@ S.~Xie, ``The piling-up lemma under limited independence: Sharp leakage bounds
 \setcounter{table}{0}
 \setcounter{figure}{0}
 \renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thesectiondis}{\thesection.}
+\renewcommand{\thesubsection}{\thesection-\Alph{subsection}}
+\renewcommand{\thesubsectiondis}{\Alph{subsection}.}
 \renewcommand{\theequation}{S\arabic{equation}}
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thefigure}{S\arabic{figure}}
@@ -1122,7 +1153,7 @@ Sicheng Xie\textsuperscript{1,2}, Yuanrui Guo\textsuperscript{3}, Yiming You\tex
 \small\textsuperscript{2}InQuantum\\
 \small\textsuperscript{3}Institute of Precision Guidance and Control,\\\small Northwestern Polytechnical University, Xi'an, China\\
 \small\textsuperscript{4}Department of Computer Science, Royal Holloway University of London, Surrey, TW20 0EX, UK\\
-\small\textsuperscript{5}University of Bristol, Bristol, BS8 1UJ, UK\\
+\small\textsuperscript{5}Independent Researcher\\
 \small\href{mailto:sicheng.xie@connect.hku.hk}{sicheng.xie@connect.hku.hk}
 \fi
 \end{center}
