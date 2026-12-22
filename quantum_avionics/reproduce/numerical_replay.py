@@ -98,6 +98,18 @@ for D in [40,60,80,100,120]:
    diff=np.array([((qmt&early).astype(float)-.5*(ok&early)-.5*(ok&(arrival(270+delay+post)<useful-1e-10)))[z].reshape(20,-1).mean(1) for z in masks])
    print('paired mean and SD across 20',diff.mean(1),diff.std(1,ddof=1))
  print(D,allowed.sum(),(T>0).sum(),ratios)
+# Same 120 m missions and issue times, paired BB84 challenges / 同一批任务下的互补挑战。
+assert D == 120
+h33 = binom.cdf(1,33,.001)
+c33 = ((1+2**-.5)/2)**31
+p33 = (gate>0)&(time0+.02*33<250)&(U<h33)
+assert c33 < ((3+2**-.5)/4)**64 < .01
+assert np.array_equal(cnt(p33&early),[66436,66469])
+print('paired33 H U starts entries',h33,c33,cnt(p33&(t<=500)),cnt(p33&early))
+print('paired33 lower original paced',.95*.98**5*h33*np.array([414,864])/1080)
+for delay in (0,1000,np.inf):
+ sec=cnt(ok&(arrival(270+delay+post)<useful-1e-10))
+ print('paired33 release ms gap pp',delay,(cnt(p33&early).min()-((A+sec)/2).min())/2000)
 for n in [64,2048,3072,4096,8192]:
  print(n,cnt((gate>0)&(time0+.02*n<250)&(t<=500)))
 

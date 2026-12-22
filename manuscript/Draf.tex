@@ -1,10 +1,15 @@
 % !TeX program = pdflatex
 \RequirePackage{fix-cm}
-\documentclass[journal]{IEEEtran}
+\documentclass[letterpaper,journal]{IEEEtran}
 \usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,amsthm}
-\usepackage{graphicx,booktabs,array,tabularx}
+\usepackage{amsmath,amsfonts,amssymb,amsthm}
+\usepackage{array}
+\usepackage{textcomp}
+\usepackage{stfloats}
+\usepackage{url}
+\usepackage{graphicx}
 \usepackage{cite}
+\usepackage{booktabs,tabularx}
 \usepackage{xcolor}
 \usepackage{helvet}
 \usepackage{tikz,longtable,enumitem}
@@ -12,9 +17,13 @@
 \usepackage[pass]{geometry}
 \usepackage[hidelinks]{hyperref}
 \urlstyle{same}
+\hyphenation{op-tical net-works semi-conduc-tor IEEE-Xplore}
 \newtheorem{proposition}{Proposition}
 \newtheorem{corollary}{Corollary}
 \newtheorem{lemma}{Lemma}
+\newenvironment{IEEEpractitioners}{%
+  \normalfont\small\textit{\textbf{Note to Practitioners}}---\ignorespaces
+}{\vspace{1.34ex}\par\normalfont\normalsize}
 \newcommand{\Prb}{\operatorname{Pr}}
 \newcommand{\qmt}{\textsc{QMT}}
 \newcommand{\SafeEntry}{\mathsf{ENTRY}}
@@ -38,32 +47,39 @@
 \title{Deadline-Constrained Exclusive Corridor Admission for UAVs: Quantum Authorization and Recoverability-Aware Avionics}
 \ifanonymous
 \author{Anonymous Authors}
+% Uncomment journal running header for IEEE T-ASE submission:
+% \markboth{IEEE Transactions on Automation Science and Engineering}%
+% {Anonymous Authors: Deadline-Constrained Exclusive Corridor Admission for UAVs}
 \else
-\author{Sicheng~Xie, Yuanrui~Guo, Yiming~You, and Yuqi~Zhang%
-\thanks{Sicheng Xie is with the School of Computing and Data Science, The University of Hong Kong, Pokfulam Road, Hong Kong, and with InQuantum (e-mail: sicheng.xie@connect.hku.hk). The authors declare that this industry affiliation did not influence the modeling, analysis, or reported verification results.}%
-\thanks{Yuanrui Guo is with the Institute of Precision Guidance and Control, Northwestern Polytechnical University, Xi'an, China.}%
-\thanks{Yiming You is with the Department of Computer Science, Royal Holloway University of London, Surrey, TW20 0EX, UK.}%
-\thanks{Yuqi Zhang is with the University of Bristol, Bristol, BS8 1UJ, UK.}}
+\author{Sicheng~Xie, Yuanrui~Guo, Yiming~You, and Yuqi~Zhang% <-this % stops a space
+\thanks{Sicheng Xie is with the School of Computing and Data Science, The University of Hong Kong, Pokfulam Road, Hong Kong, and with InQuantum (e-mail: sicheng.xie@connect.hku.hk). The authors declare that this industry affiliation did not influence the modeling, analysis, or reported verification results.}% <-this % stops a space
+\thanks{Yuanrui Guo is with the School of Astronautics, Northwestern Polytechnical University, Xi'an 710072, China (e-mail: gyrguo108@gmail.com). (Corresponding author: Yuanrui Guo.)}% <-this % stops a space
+\thanks{Yiming You is with the Department of Computer Science, Royal Holloway University of London, Surrey, TW20 0EX, UK.}% <-this % stops a space
+\thanks{Yuqi Zhang is with Midea Group, Foshan, Guangdong, China.}}
+% Uncomment journal running header for IEEE T-ASE submission:
+% \markboth{IEEE Transactions on Automation Science and Engineering}%
+% {Xie \MakeLowercase{\textit{et al.}}: Deadline-Constrained Exclusive Corridor Admission for UAVs}
 \fi
 \maketitle
 
 \begin{abstract}
-An unmanned aerial vehicle approaching a controlled corridor may have to commit to braking before two service providers can reconcile a reservation. We ask how often either provider can admit the aircraft while limiting duplicate starts during a communication outage. For copyable credentials, we bound the lower of the two entry probabilities by coupling isolated presentations to a concurrent attack. The bound depends on the fraction of approaches for which even the earliest permit is useful. We then analyze a ground-based quantum token with separate erasure and error budgets and a classical flight controller that checks stopping distance, revocation state and position uncertainty. Under a one-percent duplicate-start budget and a common flight and transport model, the classical admission ceiling is 19.81\%. The corresponding lower bound for the quantum protocol rounds to 30.88\% in that model. A paired simulation gives 31.15\%. With reliable communication, randomized classical priority can instead give higher availability. A signed software replay also shows that propagating both velocity bounds through the navigation interval avoids geometric refusals without widening the corridor. These results identify when the time available for coordination changes the choice of authorization mechanism.
+An unmanned aerial vehicle may have to brake before two service providers can reconcile a corridor reservation. We bound the smaller of the two timely entry probabilities for copyable credentials when the providers remain isolated until the last useful start. This ceiling depends on the duplicate-start budget and the fraction of approaches on which the earliest permit arrives in time. We compare this ceiling with a ground-based quantum token and a classical flight controller that monitors stopping clearance, records revocation and checks position uncertainty before commitment. On a 120~m approach workload with a 1\% duplicate-start budget, the classical ceiling is 19.81\%. Assigning complementary measurement bases to the two providers lets a preloaded 33-qubit token tolerate one erasure per provider. Its timely entry lower bound is 32.90\%, compared with 30.88\% for a 64-qubit reference with independent challenges. The lower of the two simulated rates for the 33-qubit token is 33.22\%. In a software replay with signed permits, using both speed bounds eliminates seven geometric refusals without widening the entry region. When providers can communicate promptly, assigning priority to one provider and allowing it to release the reservation to the other can admit more aircraft.
 \end{abstract}
 
-\noindent\textbf{Note to Practitioners---}%
-When providers can coordinate promptly, an operator can use a classical credential that gives one provider priority. To let the other provider act, the priority provider first gives up its own right to start and sends a signed release confirming that decision. If the release cannot arrive before the aircraft must brake, a quantum token presented on the ground can improve admission at the less available provider under the conditions studied here.
+\begin{IEEEpractitioners}
+A drone may lose contact with its primary service provider just as it approaches a corridor. If the two providers can still communicate, the primary can give up its reservation and send the backup a signed release. This works well when the release arrives before the drone must brake. For longer outages, a single-use quantum token at a ground terminal lets the operator request authorization directly from the reachable provider.
 
-The aircraft needs no quantum hardware. Its controller checks stopping clearance every 50 ms and records revocation in persistent storage. Before committing to entry, it also checks whether the expected position uncertainty fits the corridor. Deployment requires validated bounds on navigation error, speed and actuator response.\par
+The aircraft needs no quantum hardware or optical air-to-ground link. Its gateway receives a signed classical proof and issues a permit. The flight controller checks stopping clearance every 50~ms, records revocation in persistent memory and verifies that position uncertainty fits the entry region. To compare the two authorization options, operators can measure how often a release arrives while the aircraft can still stop, how often the ground terminal is ready and how long verification takes.
+\end{IEEEpractitioners}
 
 \begin{IEEEkeywords}
 Unmanned aerial vehicles, quantum tokens, distributed authorization, runtime assurance, geofencing.
 \end{IEEEkeywords}
 
 \section{Introduction}\label{sec:introduction}
-\IEEEPARstart{A}{n} unmanned aerial vehicle (UAV) approaching a conditional corridor may have only seconds to decide whether to proceed. A participating service supplier can validate a reservation locally while the link to a second supplier is unavailable. If the aircraft waits for the two suppliers to agree, it may lose its last safe opportunity to continue. If both suppliers act independently, the same entitlement can occupy two scarce slots in a federated traffic management system~\cite{faaConops,uspace2021,interussDSS,stevens2021,tang2023,chen2024}.
+\IEEEPARstart{A}{n} unmanned aerial vehicle (UAV) approaching a controlled corridor has a limited time to obtain permission to enter. In a federated traffic management system, either of two service providers may manage an eligible route~\cite{faaConops,uspace2021,interussDSS,stevens2021,tang2023,chen2024}. If the providers act independently during an outage, a single entitlement can occupy two scarce slots. Waiting for agreement creates a different risk. The aircraft may have to brake before a permit arrives.
 
-Assigning one provider exclusive control prevents duplicate starts, but leaves the aircraft without service if that provider is unreachable. Randomizing priority distributes this risk across missions without changing which routes the aircraft can reach. An irrevocable release can transfer priority while the link works. The relevant comparison is therefore the lower of two service probabilities, measured for the same mission presented to either destination. We ask how this quantity changes when coordination takes longer than the aircraft can wait.
+Assigning priority to one provider prevents duplicate starts if the other waits for a signed release. Yet airspace restrictions or radio coverage may leave only the second route open. Randomizing priority at issuance spreads this risk across missions, but cannot change which route is available on approach. We evaluate each destination on the same set of missions and use the lower timely entry rate to measure the service available on either route.
 
 \begin{figure*}[t]
 \centering
@@ -168,43 +184,49 @@ Assigning one provider exclusive control prevents duplicate starts, but leaves t
 \label{fig:architecture}
 \end{figure*}
 
-Our design separates provider starts from aircraft entry (Fig.~\ref{fig:architecture}). A ground terminal presents a quantum mission token (\qmt{}) once. Either provider can verify a response and sign a durable start. A conventional avionics authorization gateway (AAG) relays the proof to the flight-control computer (FCC). The FCC can revoke permission before braking becomes infeasible. Once a permit arrives, the controller must also predict whether localization uncertainty could prevent execution at the boundary.
+What limits this rate when the aircraft cannot wait for coordination? We consider an operator who can copy local classical state and two providers without a shared online transaction for recording use. Under these conditions, a limit on duplicate starts imposes a ceiling on the entry rate of the less available route.
 
-We compare these mechanisms on a common set of approaches. During a partition, even perfect processing cannot make a late permit useful. For identical route geometry and a fixed waiting rule we derive a classical ceiling and a quantum lower bound on timely entry. For the modeled approaches the two bounds differ by more than 11 percentage points. When a signed release arrives quickly, classical priority can outperform a lossy token. Under the one-second release model the estimated advantage of the token is only about a quarter of a percentage point.
+Figure~\ref{fig:architecture} shows how we separate the provider decision from flight execution. A ground terminal presents a single BB84 quantum mission token (\qmt{}) to the selected provider. The provider sends signed classical evidence of the session start to the onboard avionics authorization gateway (AAG), which issues the corridor permit. The protected flight-control computer (FCC) decides whether the aircraft can still act on it.
+
+Two deadlines link these decisions. The ground terminal must submit its response within 250~ms, so a longer token can tolerate more errors yet miss the cutoff. The aircraft must receive a permit while it can still stop. Until then, the FCC preserves stopping clearance under the stated sensing and braking bounds. Before committing to entry, it checks whether the predicted position interval fits the authorized region. The waiting rule and delivery delay together determine the last time a provider can start a useful session.
+
+Because the two providers are known at issuance, the issuer can assign them opposite measurement bases at every position. This lets a 33-qubit token tolerate one erasure per provider while retaining the duplicate-start guarantee of the 64-qubit reference. On the 120~m workload, the shorter token and randomized classical priority give nearly equal simulated entry rates with immediate release. A one-second release delay gives the token a 2.33 percentage point lead. Under sustained isolation and a 1\% duplicate-start budget, its entry lower bound exceeds the ceiling for all modeled copyable credentials by 13.10 percentage points.
 
 This article makes three contributions.
 \begin{enumerate}[leftmargin=*,nosep]
 \item We relate the probability of duplicate starts under an attack to honest entry probabilities in two isolated service scenarios. The proof allows correlated decisions and separates service availability from flight eligibility.
-\item We derive a finite binomial bound for coherent joint measurements with distinct erasure masks and error budgets. We quantify both the processing cost of longer tokens and an obstruction at high loss.
+\item We derive a finite binomial bound for coherent joint measurements with distinct erasure masks and error budgets. We use this bound to size a two-provider token and quantify the timing cost of longer tokens under loss.
 \item We combine sampled stopping, persistent revocation and directional position bounds. Matched tests isolate the effects of live feedback, entry geometry and durable revocation on signed execution.
 \end{enumerate}
 
 \section{Related Work}
 \label{sec:related}
 \emph{Multi-provider UTM and distributed authorization.}
-Unmanned aircraft system traffic management (UTM) and U-space architectures standardize operational-intent sharing and strategic conflict management across service suppliers~\cite{faaConops,uspace2021,interussDSS}. Recent T-ITS studies formalize spatial-temporal geofence deconfliction~\cite{stevens2021}, strategic conflict optimization~\cite{tang2023}, and integrated demand--capacity balancing with tactical deconfliction~\cite{chen2024}, all of which depend on accurate airspace-reservation counts. At the credential layer, proof-of-possession mechanisms authenticate key ownership~\cite{rfc9449}, while preventing double-activation across independent providers conventionally requires replicated consensus~\cite{raft2014}, trusted monotonic counters~\cite{trinc2009}, or distributed rollback protection~\cite{rote2017}. We analyze the synchronization gap where neither online cross-provider locks nor operator-controlled trusted state are assumed, tracing each activation from the provider log to physical corridor entry.
+Unmanned aircraft system traffic management (UTM) and U-space architectures support operational-intent sharing and strategic conflict management~\cite{faaConops,uspace2021,interussDSS}. Geofence deconfliction~\cite{stevens2021}, conflict optimization~\cite{tang2023} and demand--capacity balancing~\cite{chen2024} all rely on accurate reservation counts. A proof of possession authenticates control of a key~\cite{rfc9449}. Deciding whether a second provider has already used the entitlement requires additional information. Replicated consensus~\cite{raft2014}, trusted counters~\cite{trinc2009} and distributed rollback protection~\cite{rote2017} place that information in shared or protected state. Hardware assurance can also depend on assumptions about physical leakage~\cite{xie2026pilingup}. We ask how often a reservation leads to timely entry when providers cannot reconcile in time and the operator's device supplies no trusted record of use.
 
 \emph{Quantum tokens and noise-tolerant verification.}
-Conjugate coding introduced unforgeable quantum notes~\cite{wiesner1983}, and Molina, Vidick, and Watrous established the tight zero-error bound \((3/4+\sqrt{2}/8)^n\) for classical-challenge verification~\cite{molina2013}, closely related to BB84 monogamy-of-entanglement games~\cite{tomamichel2013}. Pastawski \emph{et al.}~\cite{pastawski2012} introduced noise-tolerant classically verifiable quantum tickets, while Amiri and Arrazola~\cite{amiri2017} achieved near-optimal error tolerance using hidden-matching retrieval games. Optical implementations have demonstrated practical quantum-money verification~\cite{bozzio2018,bozzio2019}, memoryless relativistic quantum tokens~\cite{kent2022}, multi-photon side-channel analyses~\cite{bozzio2021}, and quantum-digital payments~\cite{schiansky2023}, alongside subsecond optical-memory demonstrations~\cite{hsiao2018,wang2021}. Here, we derive a finite-size binomial bound against coherent attacks with separate erasure and bit-error budgets for BB84 verification and compose it with durable at-most-once execution~\cite{rifl2015} and avionics safety enforcement.
+Conjugate coding introduced unforgeable quantum notes~\cite{wiesner1983}, and Molina, Vidick, and Watrous established the tight zero-error bound \((3/4+\sqrt{2}/8)^n\) for classical-challenge verification~\cite{molina2013}, closely related to BB84 monogamy-of-entanglement games~\cite{tomamichel2013}. Pastawski \emph{et al.}~\cite{pastawski2012} introduced noise-tolerant classically verifiable quantum tickets, while Amiri and Arrazola~\cite{amiri2017} achieved near-optimal error tolerance using hidden-matching retrieval games. Behera \emph{et al.}~\cite{behera2025} use complementary BB84 readouts to authenticate either of two messages. We bind the two readouts to the eligible providers at issuance. Optical studies cover quantum-money verification~\cite{bozzio2018,bozzio2019}, memoryless relativistic quantum tokens~\cite{kent2022}, multi-photon side-channel analyses~\cite{bozzio2021}, and quantum-digital payments~\cite{schiansky2023}. Separate experiments demonstrate subsecond optical storage~\cite{hsiao2018,wang2021}. Here, we derive a finite-size binomial bound against coherent attacks with separate erasure and bit-error budgets for BB84 verification and compose it with durable at-most-once execution~\cite{rifl2015} and avionics safety enforcement.
 
 \emph{Geofencing, control barrier functions, and runtime assurance.}
-Independent safety nets such as Safeguard~\cite{dill2016}, wind-aware geofence boundary layers~\cite{stevens2020wind}, model-predictive geofencing~\cite{cavanini2023}, command governors~\cite{garone2017}, and probabilistic reachable sets under data-driven uncertainty~\cite{wu2025} enforce geometric flight limits. Control barrier functions (CBFs) formalize forward invariance~\cite{ames2017}, including sampled-data actuation~\cite{breeden2022} and measurement uncertainty~\cite{cosner2021}, while runtime assurance (RTA) architectures govern switching to verified backup controllers~\cite{hobbs2023,slagel2024,torens2024}. Our matched control uses the same sampled backup monitor. We ask what additional protection comes from binding revocation to a persistent epoch and checking the signed entry region before commitment.
+Geofencing methods use independent monitors such as Safeguard~\cite{dill2016}, wind-aware boundary layers~\cite{stevens2020wind}, predictive control~\cite{cavanini2023}, command governors~\cite{garone2017} and probabilistic reachable sets~\cite{wu2025}. Control barrier functions formalize forward invariance~\cite{ames2017} under conditions that can include sampled actuation~\cite{breeden2022} and measurement uncertainty~\cite{cosner2021}. Runtime assurance (RTA) architectures govern the switch to a verified backup controller~\cite{hobbs2023,slagel2024,torens2024}. A corridor permit introduces two further questions. Can a revoked permit take effect after restart? Will the position interval fit the signed entry region at crossing? We hold the backup monitor fixed to isolate these two checks.
 
 \emph{Avionics partitioning and assurance.}
-Integrated modular avionics (IMA) isolates safety-critical control from lower-assurance communication and network functions~\cite{rushby1999,arinc653,faaIMA,faaMCP,faaSoftware}. Following this principle, our architecture assigns radio traffic and queuing to the lower-priority AAG. The protected endpoint independently checks the proof and the FCC controls revocation, epochs and braking.
+Integrated modular avionics (IMA) separates safety-critical control from lower-assurance communication functions~\cite{rushby1999,arinc653,faaIMA,faaMCP,faaSoftware}. We place radio traffic and queuing in the lower-priority AAG. The protected endpoint checks the proof independently, allowing the FCC to initiate braking and record revocation even when the gateway stalls.
 
 \section{System, Threat, and Timing Model}\label{sec:model}
 \subsection{One Entitlement and Two Route Options}
-One mission authorizes one use at either $A$ or $B$. Each option names its provider, endpoint, route, mission and aircraft. Airspace restrictions and radio coverage determine which route the aircraft can use, independently of the priority coin drawn at issuance. For example, loss of contact with the primary provider may leave only the backup route open. We therefore fix the destination before presentation and evaluate each destination separately, even when the operator knows the priority assignment. The two honest experiments start at the same time and use identical approach geometry. They do not model a second presentation after measuring the token. In the original single-route control, the option is permanently set to $A$ (Supplementary Section~\ref{SM-sec:handover}).
+One mission authorizes one use at either $A$ or $B$. Each option names its provider, endpoint, route, mission and aircraft. Airspace restrictions and radio coverage determine which route the aircraft can use, independently of the priority coin drawn at issuance. For example, loss of contact with the primary provider may leave only the backup route open. We therefore fix the destination before presentation and evaluate each destination separately, even when the operator knows the priority assignment. The two honest experiments start at the same time and use identical approach geometry. Each mission uses one presentation. Switching after a failed measurement would require a recovery protocol for the consumed token. The single-route control fixes the destination at $A$ (Supplementary Section~\ref{SM-sec:handover}).
 
-Three deployment requirements guide the comparison. R1 permits either domain to verify. R2 excludes a shared online spend transaction. R3 excludes trusted rollback protection on the operator's device. R2 alone does not imply availability during a partition. We quantify that requirement separately. Let $A_i$ be verifier acceptance and $S_i(t)$ a durable provider start by $t$. A duplicate $\mathcal D(t)=S_A(t)\cap S_B(t)$ consumes service capacity even if the aircraft performs only one entry. We write $\mathcal D$ for the full mission event.
+Three deployment requirements guide the comparison. R1 permits either domain to verify. R2 excludes a shared online spend transaction. R3 excludes trusted rollback protection on the operator's device. We measure availability during a partition separately because a provider can satisfy R2 simply by waiting. Let $A_i$ be verifier acceptance and $S_i(t)$ a durable provider start by $t$. A duplicate $\mathcal D(t)=S_A(t)\cap S_B(t)$ consumes service capacity even if the aircraft performs only one entry. We write $\mathcal D$ for the full mission event.
 
 The issuer, provider verifiers, durable endpoints, FCC and protected journals are trusted. The holder controls classical requests and can copy local classical state, delay, drop, replay or reorder messages and submit to both domains. Hardware protected from its owner, a reliable external failure oracle and a shared live ledger would change the model. We assume signature authenticity, context integrity and no rollback of trusted logs. The gateway can stall or restart. The FCC checks the selected provider proof independently. Envelopes use deterministic CBOR and Ed25519~\cite{rfc8949,rfc8032}. The quantum analysis grants the adversary both challenges and an arbitrary joint measurement on one issued token.
+
+The reference service clock starts with an already loaded token. To account for preparation separately, let $J$ count positions confirmed present before a challenge. A terminal that requires at least $j_0$ positions reports readiness only when $J\ge j_0$. Supplementary Section~\ref{SM-sec:loading} counts every preparation attempt, including unsuccessful loads.
 
 \subsection{Three Timing Obligations}
 \emph{Evidence closure.} Provider clock error is at most $\delta_p=2$ ms. The verifier fixes the first authenticated answer received before its local $C=250$ ms cutoff. Private evaluation starts no earlier than $C+2\delta_p+s=258$ ms locally, with $s=4$ ms. Thus the last possible submission precedes the first private output by at least $s$. A clock with initial uncertainty 0.25 ms and drift bounded by 20 ppm reaches 2 ms after 87.5 s. Integrity alarms or exhausted holdover close the gate~\cite{nistPNT2023}.
 
-\emph{Service and entry.} In the reference model, a successful exchange leads to a durable start within 420 ms, including the reply, local dispatch and endpoint processing (Section~\ref{sec:services}). We therefore measure service availability at 500 ms for both destinations. The signed permit-issuance and entry deadlines are $T_g=12$ s and $T_s=22$ s. The aircraft gateway may issue a corridor permit no earlier than 0.3 s after mission time zero. Rounding the provider start time $t_i$ up to the next millisecond gives the issue time in seconds
+\emph{Service and entry.} In the reference model, a provider that completes the reply, local dispatch and endpoint processing successfully starts the session within 420 ms (Section~\ref{sec:services}). We therefore measure service availability at 500 ms for both destinations. The signed permit-issuance and entry deadlines are $T_g=12$ s and $T_s=22$ s. The aircraft gateway may issue a corridor permit no earlier than 0.3 s after mission time zero. Rounding the provider start time $t_i$ up to the next millisecond gives the issue time in seconds
 \begin{equation}
  I(t_i)=\max\{0.3,\lceil1000t_i\rceil/1000\}.
  \label{eq:issue}
@@ -230,7 +252,7 @@ The FCC rejects negative measured age or $\tau_n^+\notin[0,100]$ ms. Any process
 Symbol & Meaning\\\midrule
 $p_i(t),p_{\min}$ & Honest start probability by $t$ and its minimum over destinations\\
 $Y_i,\mathcal G$ & Timely entry indicator and earliest-permit eligibility event\\
-$\Delta,\Delta_c$ & Spend-notice delay and signed closure delay\\
+$\Delta,\Delta_c$ & Spend-notice delay and signed release delay\\
 $n,h,k$ & Qubits, allowed erasures and allowed bit errors per verifier\\
 $\ell,q$ & Post-loading erasure probability and matched-basis bit error rate\\
 $v^-,v^+,a^-$ & Lower and upper closing speeds and guaranteed braking deceleration\\
@@ -265,17 +287,17 @@ Couple the honest worlds with a common exogenous flight, waiting policy and down
 \begin{proof}
 Outside $\mathcal G$, neither entry is possible. Inside $\mathcal G$, both counterfactual entries require two local starts in the copied execution. Hence $Y_A+Y_B\le\mathbf1_{\mathcal G}+\mathbf1_{\mathcal D}$. Take expectations and bound the minimum by the average. No aircraft has to fly both routes.
 \end{proof}
-The common eligibility event matters. Different approach geometries, early preauthorization or an alternative speed policy require a new event and may change the bound.
+The common eligibility event matters. Different route geometries or a change in waiting policy require a new calculation. For $M$ isolated providers with the same eligibility event and $\varepsilon\le\Prb(\mathcal G)$, the ceiling becomes $[\Prb(\mathcal G)+(M-1)\varepsilon]/M$ when the budget covers any duplicate across the federation. Supplementary Section~\ref{SM-sec:federation} gives the counting argument and its assumptions.
 
-\subsection{A Classical Release Protocol}
+\subsection{A Classical Release Protocol}\label{sec:release}
 A fair coin assigns priority at issuance. Because the required destination is independent of this coin, either destination must wait for a release on half of its honest requests. The priority provider may commit after its private decision. A local transaction either reserves the entitlement for the priority path or durably closes that option before signing a release. The two outcomes exclude each other even after a restart. A lost release blocks the secondary. With reliable transport we optimistically make this proof available at $270$ ms plus $\Delta_c$, with no additional validation cost. The 270 ms includes the worst local evaluation jitter and clock offset. A symmetric wait-for-both rule would charge both providers the delay.
 
 A crashed priority provider cannot create a second start while down. A partition between two live providers poses a different risk. Suppose the priority provider commits and a secondary interprets a missing reply as permission at its timeout. If all notices are suppressed until after both commitments and both paths meet their deadlines, the same entitlement starts twice. Retrospective reconciliation cannot prevent those starts. We therefore use the rule requiring positive release as the zero-duplicate comparator.
 
 \subsection{Verification with Separate Loss and Error Budgets}
-An issuer chooses independent uniform BB84 bases and bits, gives one $n$-qubit token to the ground terminal and sends the private record to both trusted verifiers. Each verifier issues one independent uniform basis string. A nonerased answer is incorrect only if the challenge matches the secret basis and the returned bit differs. Each verifier allows at most $h$ reported erasures and $k$ such errors. The two masks may differ and may depend on both challenges. Repeated submissions cannot change an authenticated response or obtain a fresh challenge.
+An issuer chooses independent uniform BB84 bases and bits, gives one $n$-qubit token to the ground terminal and sends the private record to both trusted verifiers. In the independent reference, each verifier draws its own uniform basis string. In the two-provider design, the issuer draws a uniform string $x$ independently of the preparation and binds $(x_A,x_B)=(x,x\oplus 1^n)$ to the token, mission and named providers. Each verifier enforces its assigned string across retries and restarts. Both challenges remain marginally uniform. A nonerased answer is incorrect only if the challenge matches the secret basis and the returned bit differs. Each verifier allows at most $h$ reported erasures and $k$ such errors. The two masks may differ and may depend on both challenges. Repeated submissions cannot change an authenticated response or obtain a fresh challenge.
 
-Write $r=(1-1/\sqrt2)/2$, $\beta=1-r/2$, and $F(m,j,p)=\Prb[\operatorname{Bin}(m,p)\le j]$. Let $D$ count positions where the challenges disagree. Thus $D\sim\operatorname{Bin}(n,1/2)$.
+Write $r=(1-1/\sqrt2)/2$, $\beta=1-r/2$, and $F(m,j,p)=\Prb[\operatorname{Bin}(m,p)\le j]$. Let $D$ count positions where the challenges disagree. Then $D=n$ for complementary challenges and $D\sim\operatorname{Bin}(n,1/2)$ for independent challenges.
 
 \begin{proposition}[Pooled error bound]\label{prop:threshold}
 For arbitrary coherent joint measurements on one ideal token, the dual-acceptance probability satisfies
@@ -284,7 +306,7 @@ For arbitrary coherent joint measurements on one ideal token, the dual-acceptanc
  \mathbb E_D F\big((D-2h)_+,2k,r\big).
  \label{eq:pooled}
 \end{equation}
-For the original rule counting an erasure as one error, filling erased bits cannot increase failures. An upper bound is therefore
+For independent challenges with the original rule counting an erasure as one error, filling erased bits cannot increase failures. An upper bound is therefore
 \begin{align}
  U_{n,0,k}&=F(n,2k,1-\beta)\nonumber\\
  &\le B_{n,k}:=\exp[-nD_{\rm KL}(1-2k/n\Vert\beta)]
@@ -292,7 +314,7 @@ For the original rule counting an erasure as one error, filling erased bits cann
 \end{align}
 where the last inequality requires $2k/n<1-\beta$.
 \end{proposition}
-The Appendix proves \eqref{eq:pooled}. At zero tolerance we recover the tight joint-input value $\beta^n$~\cite{molina2013}. The full security statement concerns single-copy BB84 states and classical answers. The original Chernoff derivation and a finite-size comparison appear in Supplementary Section~\ref{SM-sec:quantum}.
+The Appendix proves \eqref{eq:pooled}. For complementary challenges and $k=0$, every position contributes except those erased in at least one answer. Thus \eqref{eq:pooled} gives $U_{n,h,0}=(1-r)^{(n-2h)_+}$, even for distinct masks. For independent challenges at zero tolerance we recover the tight joint-input value $\beta^n$~\cite{molina2013}. The full security statement concerns single-copy BB84 states and classical answers. The original Chernoff derivation and a finite-size comparison appear in Supplementary Section~\ref{SM-sec:quantum}.
 
 For independent honest post-loading erasure $\ell$ and matched-basis bit error rate $q$, conditioning on $j$ erasures gives
 \begin{equation}
@@ -306,7 +328,7 @@ Matched and mismatched bases occur equally often in expectation. The single-coun
 Under authentic message binding and durable local enforcement, $\mathcal D\subseteq A_A\cap A_B$ and $\Prb(\mathcal D)\le U_{n,h,k}$.
 \end{lemma}
 \begin{proof}
-For each domain, the gateway and the endpoint require a receipt and accepting verdict for that domain, action and mission before logging intent. Recovery cannot invent a new intent. Thus $S_i\subseteq A_i$, and Proposition~\ref{prop:threshold} applies to the intersection.
+For each domain, the gateway and the endpoint require a receipt and accepting verdict for that domain, action and mission before logging intent. Recovery cannot invent a new intent. Thus $S_i\subseteq A_i$, and Proposition~\ref{prop:threshold} applies with the challenge assignment bound to that mission.
 \end{proof}
 The timing rule prevents feedback before closure. As a robustness check, even disclosure of the first terminal bit alone cannot increase joint success when only one answer remains. All dual successes use the accept branch, so fixing the second measurement to that branch preserves success. The instrument reduction in Supplementary Section~\ref{SM-sec:timingaudit} does not cover repeated queries, returned states or side information.
 
@@ -400,10 +422,10 @@ Integrate both velocity bounds from sampling to evaluation and use \eqref{eq:age
 
 For the fastest stress cell, $v^-=10.45$ and $v^+=11.55$ m/s. At $\hat\tau=96$ ms, the two age bounds are 92 and 100 ms. The width is 4.1936 m at crossing. Even reserving $b=v^+h_s$ gives 4.7711 m, within the existing 5 m half-width. This allowance does not authorize an effect after crossing. Deriving $v^->0$ requires a validated speed band beyond the timestamps.
 
-Failure at precommit triggers braking while recoverable. A successful check requires the stated bounds through entry or continued supervision capable of switching before the last safe braking point. The execution interlock still rejects stale navigation, invalid epochs and geometric inconsistency. After recovery becomes infeasible, such a refusal can prevent an unauthorized software start but cannot guarantee clearance. Proposition~\ref{prop:recovery} covers pending flights only.
+The precommit check and the execution interlock protect different decisions. A failed precheck triggers braking while the aircraft can still stop. After commitment, the declared bounds must hold through entry or continued supervision must detect a violation in time to brake. The interlock checks navigation freshness, the epoch and geometry again at execution. Beyond the last safe braking point, it can block an invalid software action but cannot restore stopping clearance. Proposition~\ref{prop:recovery} applies while the permit is pending.
 
 \section{Experimental Evaluation}\label{sec:evaluation}
-We distinguish three experimental populations. A paired service replay samples 20 independent replications of 10,000 assigned trials per honest destination. An adversarial campaign separately samples duplicate claims. A deterministic flight grid tests physical and software behavior with fixed inputs. We use the service replay to estimate probabilities and the flight grid to identify which checks change each outcome.
+We estimate timely entry for each destination using 20 independent replications of 10,000 paired missions. A separate campaign measures duplicate starts under concurrent claims. To identify why an approach succeeds or fails, we then hold the flight inputs fixed and vary the controller and permit checks.
 
 \subsection{Disconnected Service and Timely Admission}\label{sec:services}
 In each honest world the selected destination receives a single request at mission time zero. We remove the attacker's second-request offset in both worlds. Each edge is available with probability 0.95. The challenge request, challenge, response, verdict and local start dispatch each succeed independently with probability 0.98. The first four complete the exchange measured in Supplementary Section~\ref{SM-sec:stats}. The reference uses 64 qubits, zero tolerance, erasure probability 0.001 and no bit noise. Neither provider can start by the evidence cutoff. By 500 ms, $A$ starts 160,908 sessions and $B$ starts 161,254 out of 200,000 each. The lower rate is 80.454\%. With $\beta^{64}\simeq0.007699$, the reference meets a 1\% duplicate budget for which \eqref{eq:classical} gives a classical ceiling of 50.5\% under isolation.
@@ -411,23 +433,27 @@ In each honest world the selected destination receives a single request at missi
 \paragraph{An analytical comparison on the same flights}
 At $D_0=120$ m we pair six speeds (6--11 m/s), three ages (0, 50 and 96 ms), and four braking rates (1, 1.5, 2 and 3 m/s$^2$) uniformly with 14 downstream lags and one drop. The 15 outcomes exclude upstream rejection, which is generated separately. Testing the earliest issue against \eqref{eq:useful} gives 417 eligible cells out of 1,080. Hence \eqref{eq:ceiling} gives a worst-domain ceiling of 19.806\% under isolation.
 
-The same grid yields a conservative lower bound for the quantum reference. Even the largest modeled submission timestamp, $3(60)+8+64(0.02)+2$ ms, precedes closure. Conditional on delivery, private release takes place by 270 ms. The reply path adds at most $60+5+80+5=150$ ms. Thus a successful session issues by 0.420 s. At this latest issue, 414 cells still admit. The nominal speed bands certify \eqref{eq:entry_envelope} for every cell. Independence of the service and flight streams gives
+The same grid gives a lower bound for both token lengths. Even the largest modeled submission timestamp, $3(60)+8+64(0.02)+2$ ms, precedes closure. Conditional on delivery, private release takes place by 270 ms. The reply path adds at most $60+5+80+5=150$ ms. Thus a successful session issues by 0.420 s. At this latest issue, 414 cells still admit. The nominal speed bands certify \eqref{eq:entry_envelope} for every cell. Independence of the service and flight streams gives
 \begin{equation}
  \min_i\Prb(Y_i=1)\ge
- \frac{414}{1080}(0.95)(0.98)^5(0.999)^{64}
- >0.3087.\label{eq:lower}
+ \frac{414}{1080}(0.95)(0.98)^5 H.\label{eq:lower}
 \end{equation}
-The two model bounds differ by more than 11 percentage points. This comparison fixes the issue floor, motion, waiting rule and lag distribution and assumes isolation through all useful starts. The simulation independently returns 62,308 and 62,335 timely entries, a minimum of 31.154\%. Supplementary Section~\ref{SM-sec:new_eval} gives the population interval and sampling variation for this workload.
+For the 64-qubit reference, $H=0.999^{64}$ gives a 30.88\% lower bound. The paired replay yields 62,308 and 62,335 entries (Supplementary Section~\ref{SM-sec:new_eval}).
+
+\paragraph{Complementary challenges on the same flights}
+With one erasure per provider and no bit errors allowed, 33 qubits suffice because $(1-r)^{31}\simeq0.007382$, below $\beta^{64}$. Under the same independent loss model, \eqref{eq:honest} gives $H=0.999^{33}+33(0.001)0.999^{32}\simeq99.9483\%$. The entry lower bound rises to 32.90\%, exceeding the classical ceiling by 13.10 percentage points under isolation. Reusing the same mission draws gives 66,436 and 66,469 entries, a lower sample rate of 33.218\%. Complementarity reduces the length needed for the guarantee. The higher pass rate follows from fewer exposed qubits and the erasure allowance.
 
 \subsection{When Classical Priority Suffices}\label{sec:frontier}
-Under permanent isolation, only the priority provider can start. Averaging over the fair coin halves each destination's immediate start probability, giving a minimum of $171{,}520/(2\times200{,}000)=42.88\%$. To measure entry, we also account for the time remaining before braking. For each destination we average the priority and secondary assignments exactly before taking the smaller domain rate. At 120 m, immediate classical service admits 66,466 and 66,502 flights. A secondary waiting for a 1 s release admits 57,092 and 57,098. Random priority therefore yields 61,779 and 61,800 expected entries, leaving only a 0.2645 percentage point advantage for the quantum reference. Without a release the gap is 14.5375 points. This last comparison concerns one policy. The broader classical ceiling follows from Corollary~\ref{cor:flight}.
+A signed release can change which policy admits more aircraft. Figure~\ref{fig:map} compares the 64-qubit reference with the randomized priority rule of Section~\ref{sec:release}. At 120~m, immediate release favors classical priority by 2.07 percentage points. With no release, only the priority provider can start. Averaging over the fair coin then gives a minimum start rate of $171{,}520/(2\times200{,}000)=42.88\%$.
+
+To compute entry rates, we average the priority and secondary paths at each destination before taking the smaller rate. At 120~m the priority path admits 66,466 and 66,502 flights. With a one-second release delay, the secondary path admits 57,092 and 57,098. The resulting averages of 61,779 and 61,800 entries put the 64-qubit reference ahead by 0.2645 percentage points. Without a release its lead grows to 14.5375 points. On these same missions the 33-qubit token trails by 0.01075 points with immediate release and leads by 2.3285 points at one second and 16.6015 points without release. This comparison uses one classical policy, whereas Corollary~\ref{cor:flight} bounds all policies satisfying its isolation assumptions.
 
 
 
-The change of sign in Fig.~\ref{fig:map} depends on the whole workload. A fast release favors classical priority on the longer approaches. Shortening the approach reduces the time available for coordination, but can also leave too little time for either scheme. At 40 and 60 m only 42 and 66 of the 72 cells permit positive waiting. All 72 qualify from 80 m onward. We assign zero admissions to initially infeasible cases and make no stopping claim for them. At 40 m the lower quantum admission rate is only 2.293\%.
+The change of sign in Fig.~\ref{fig:map} depends on the whole workload. A fast release favors classical priority on the longer approaches. Shortening the approach reduces the time available for coordination, but can also leave too little time for either scheme. At 40 and 60 m only 42 and 66 of the 72 cells permit positive waiting. All 72 qualify from 80 m onward. We assign zero admissions to initially infeasible cases and make no stopping claim for them. At 40 m the lower 64-qubit admission rate is only 2.293\%.
 
 \subsection{Provider Exclusivity and Physical Loss}
-Table~\ref{tab:providers} retains the original A-only honest control. In the separate adversarial experiment, the timed schemes have 66,446 and 498 dual starts at 1 s spend-notice delay $\Delta$. The observed ratio is 133.4. With ideal inputs, the sampled joint strategy and independent pipeline draws, the ratio of population rates is $1/\beta^{64}\simeq129.9$ whenever the classical rate is positive. The observed 0.249\% is a strategy-specific estimate (95\% Wilson interval 0.228--0.272\%). The general bound uses event inclusion without a network discount.
+Table~\ref{tab:providers} and Fig.~\ref{fig:service} retain the independent 64-qubit reference for the adversarial campaign. The table reports honest starts at $A$ to compare six service designs on a common destination. In the separate adversarial experiment, the timed schemes have 66,446 and 498 dual starts at 1 s spend-notice delay $\Delta$. The observed ratio is 133.4. With ideal inputs, the sampled joint strategy and independent pipeline draws, the ratio of population rates is $1/\beta^{64}\simeq129.9$ whenever the classical rate is positive. The observed 0.249\% is a strategy-specific estimate (95\% Wilson interval 0.228--0.272\%). The general bound uses event inclusion without a network discount.
 
 A duplicate service claim need not cause a second aircraft entry. In a separate reservation ledger that books at completed acceptance, excess occupancy across 200,000 assignments is 69,358.0 versus 501.2 slot-seconds. This ledger counts 69,606 versus 503 dual exchanges before durable-start checks (Supplementary Section~\ref{SM-sec:stats}). Fig.~\ref{fig:service} shows how delaying a presentation consumes the evidence window.
 
@@ -581,8 +607,11 @@ Lower entry rate at 120 m & 32.997\% & 32.934\%\\\bottomrule
 
 Table~\ref{tab:quantum} illustrates a timing cost absent from the security bound. A longer token may tolerate more errors, yet the response still has to arrive by 250 ms. At 8,192 qubits, even a perfectly retained token produces just 39,889 starts in the worse domain out of 200,000. A single multiplicative availability factor describes different flight gates only if the token outcome is independent of the schedule and the rest of the pipeline is held fixed.
 
+\paragraph{The cost of loading}
+A terminal can be ready to present a token yet miss its verification target. In a loading model with 3,072 initial positions and 22.4\% independent loading loss, 99.8056\% of attempts retain at least 2,317 positions. Testing all survivors with fixed allowances of 66 erasures and 51 errors exposes larger loads to more opportunities for failure. At 2\% readout loss and 3\% matched-basis error, averaging over load size gives an honest pass rate of 98.9480\% per preparation attempt (Supplementary Section~\ref{SM-sec:loading}).
+
 \subsection{Physical Entry and Matched Controls}\label{sec:closed_loop}
-The deterministic grid adds one upstream rejection to the 15 transport outcomes, giving $72\times16=1{,}152$ cases per policy. The counts below give each combination equal weight.
+The physical tests use the same 72 flight conditions as Section~\ref{sec:services}. Each condition now includes an upstream rejection alongside the 14 delivery lags and one dropped permit. This adds 72 cases to the 1,080 timing assignments, giving 1,152 equally weighted cases per policy. In both cases the aircraft receives no permit. Only the dropped permit follows a successful provider start.
 
 \begin{table*}[!t]
 \caption{Matched Control and Entry Tests on the Same 5 m Half-Width}\label{tab:stress}
@@ -605,9 +634,11 @@ Derated lookup, directional checks &417&0&0&351&0&0\\
 \parbox{\textwidth}{\footnotesize Each row uses 1,152 assignments per profile. Wait reaches occur before a valid commitment, including during braking. Vetoes count physical contacts at which the geometric check refuses entry. Total unauthorized reaches equal their sum. The live monitor and lookup use the same bounds. The original symmetric precheck uses a fixed age per cell. The directional check covers the full fresh-age range. See Supplementary Section~\ref{SM-sec:new_eval} for timing and actuator sensitivity.}
 \end{table*}
 
-A single 12 s timeout gives 492 entries and 363 unauthorized reaches. The best nominal fixed threshold with zero reaches admits 216. The state gate admits 417, but a matched lookup admits just as many (Fig.~\ref{fig:pareto}). This comparison isolates the value of adapting to approach class. A sampled switching monitor with the same backup and stopping law makes the same braking decisions. We therefore keep that monitor fixed when testing permit handling.
+On nominal approaches, adapting the wait to the flight condition accounts for the gain over the best fixed timeout with zero unauthorized reaches (Fig.~\ref{fig:pareto}). A 12~s timeout admits 492 flights with 363 unauthorized reaches. The best fixed threshold with zero reaches admits 216. Both the live monitor and a lookup based on initial speed and braking capability admit 417 with zero reaches. We therefore use perturbed flights to measure the contribution of live feedback.
 
-Table~\ref{tab:stress} distinguishes live feedback from geometry. Under a sinusoidal speed perturbation of $\pm5\%$, a 15\% brake derating and bounded bias, the directional lookup admits 351 and the live monitor 368. With the live policy held fixed, a symmetric execution-only check vetoes seven timely approaches. Applying its conservative precheck removes the vetoes at the cost of reducing admission to 208. Propagating the lower speed bound at both checks restores 368 entries without widening $G$. The 17 additional entries relative to the directional lookup are the measured contribution of feedback on this grid.
+Table~\ref{tab:stress} separates feedback from entry geometry under a $\pm5\%$ speed variation, a 15\% reduction in braking capability and a bounded position bias. With directional checks, live feedback raises admissions from 351 to 368.
+
+Holding the live monitor fixed reveals why the timing of the geometry check matters. A symmetric check at execution alone refuses seven flights at the boundary. Applying the same enclosure before commitment eliminates those refusals but admits only 208 flights. Propagating both speed bounds at both checks admits 368 flights with zero unauthorized reaches in the same 5~m half-width.
 
 \begin{figure}[t]
 \centering
@@ -710,25 +741,25 @@ Table~\ref{tab:stress} distinguishes live feedback from geometry. Under a sinuso
 \end{figure}
 
 \paragraph{Signed interface test}
-We passed the scalar replay's 417 nominal and 368 stressed candidates through a separate Ed25519 and SQLite fixture for each selected domain. All 785 started once per domain. A control with no positive lower speed bound failed precommit in both domains. Resubmitting the start did not produce a second actuator call. The symmetric endpoint reproduced the seven refusals in each domain. These checks reuse recorded flight states.
+We replayed the recorded flight states through an Ed25519 and SQLite test fixture for each destination. All 417 nominal and 368 stressed candidates triggered exactly one action per destination. Resubmission produced no second actuator call. A control without a positive lower speed bound failed the precommit check in both domains, and the symmetric endpoint reproduced all seven refusals in each domain.
 
 \subsection{Revocation, Scheduling and Faults}\label{sec:faults}
-A signature alone can survive a restart. We delivered an epoch-zero permit, tripped the supervisor, reopened its journal and the endpoint, then restored operation at epoch two. With the inhibit cleared and all other checks satisfied, the original permit started in all six tests that removed only the epoch comparison (two destinations and three backlog sizes). The intact implementation allowed zero of six. Both variants rejected an inhibited start and a subsequent sample with invalid navigation. The test isolates the effect of epoch persistence on software authorization. The aircraft trajectory after a stale start lies outside this test.
+A restart test measured whether the software would act on a previously valid permit after revocation. We delivered an epoch-zero permit, tripped the supervisor, reopened its journal and the endpoint, then restored operation at epoch two. With the inhibit cleared, removing only the epoch comparison allowed the stale action in all six tests across two destinations and three backlog sizes. The intact implementation rejected all six. Both variants also rejected an inhibited start and a subsequent sample with invalid navigation.
 
-The preemptive scheduling model completes all 200 FCC jobs under the modeled flood. A 40 ms nonpreemptible block causes four misses. In the separate gateway outage, loss at 1.00 s, detection at 1.10 s and braking at 1.15 s use the same 150 ms total response allowance. The 36 host probes in Supplementary Section~\ref{SM-sec:repro} characterize software latency only.
+In the scheduling model, all 200 FCC jobs met their deadlines under a traffic flood with preemption. A 40~ms nonpreemptible block caused four misses. In a separate outage, the gateway failed at 1.00~s, the monitor detected the loss at 1.10~s and braking began at 1.15~s. Detection and containment thus consumed 100 and 50~ms of the 150~ms response budget. Supplementary Section~\ref{SM-sec:repro} reports 36 host measurements of software latency.
 
 A continuous actuator ramp within the reaction budget leaves 15.44 m minimum clearance under combined stress. Adding 50 ms beyond the budget reduces clearance to 14.86 m, violating the 15 m reserve even though no additional grid point crosses the boundary. Minimum clearance thus reveals a response-time violation that crossing counts alone would miss.
 
 \section{Discussion and Conclusion}\label{sec:discussion}
-The operational question is whether a signed release can reach the required provider while a permit is still useful. When the link is fast, classical priority avoids token losses and can admit more flights. When isolation lasts through every useful start, the gap between \eqref{eq:ceiling} and \eqref{eq:lower} quantifies the benefit of local verification. Both bounds depend on the aircraft's waiting policy. Earlier issuance or a continuous speed governor~\cite{balachandran2018} would change the set of eligible flights. Supplementary Section~\ref{SM-sec:command_governor} examines the latter option.
+The last useful start links provider coordination to stopping clearance. At 120~m, an immediate release nearly matches the 33-qubit token. Under sustained isolation, the token exceeds the classical ceiling even if every successful issue takes the full 420~ms.
 
-The optical requirements remain substantial. The 250 ms window limits submission and says nothing about how long the state survived before presentation. If loading is heralded, the issuer must establish basis-independent selection, one valid copy and no exploitable discarded states. Preparation time and failures still enter mission availability. A simple post-loading model $\ell=1-\eta_{\rm read}\exp(-t_{\rm hold}/\tau_{\rm mem})$ requires independent measurements of read efficiency, hold time, memory lifetime and residual bit noise. No such device was tested here.
+Slowing down gives both providers more time to obtain a permit~\cite{balachandran2018}. Under ideal tracking, a 2~m/s speed floor raises the 64-qubit reference advantage from 11.07 to 18.71 percentage points (Table~\ref{SM-tab:governor}). Coasting at 3~m/s with the 33-qubit token raises its advantage from 13.10 to 28.16 points (Supplementary Section~\ref{SM-sec:coasting}). Each comparison applies the same flight policy to both schemes and requires isolation throughout the longer wait.
 
-The 22.4\% system loss reported for another optical protocol~\cite{schiansky2023} illustrates a limit of extrapolation. If that value applied independently to each of 2,048 positions in our game, 99\% honest pass would require $h\ge503$ even before considering errors. Whenever $D\le2h$, the holder can split the conflicting coordinates between the two erasure masks and measure every remaining answer in its requested basis. This gives at least $\Prb[D\le1006]=21.96\%$ dual acceptance. The result concerns the present verification rule and does not assess the security of the cited experiment.
+Two deployment assumptions govern the comparison. First, providers maintain trusted logs without a shared online ledger or a trusted record on the operator's device. Second, the terminal starts the reference exchange with a loaded token. The 250~ms cutoff governs submission. The terminal may need to store the token well before the challenge. A heralded implementation would need to confirm occupancy without consuming the states and bind both providers to the same positions before either challenge. The loading study assumes independent, basis-independent survival. Estimating availability in deployment requires measurements of preparation time, retention and readout efficiency.
 
-Switching providers after a failed measurement would require a recovery protocol for a consumed token. The flight results depend on scalar motion, bounded sensing and braking, and an uncompromised protected endpoint. Six-degree-of-freedom autopilot tests, wind disturbances, target-platform worst-case execution times and power-loss recovery remain unvalidated. Within these limits, the useful start deadline supplies a common measure for comparing distributed authorization with recoverable flight control.
+Flight validation should test braking in wind with six-degree-of-freedom dynamics, measure worst-case execution times on the target hardware and verify recovery after power loss. The scalar model and software tests point to a practical criterion for choosing an authorization scheme. Compare the distribution of release delays with the time left to deliver a permit while the aircraft can still stop. Local verification can recover entries when there is time to deliver a permit but too little time for the providers to coordinate.
 
-\section*{Appendix: Proof of Proposition~\ref{prop:threshold}}
+{\appendix[Proof of Proposition~\ref{prop:threshold}]
 Fix both challenge strings and a complete reported output, including both masks. Ignore agreeing challenges and coordinates erased by either verifier. At least $m'=(D-2h)_+$ conflicts remain. Retain any $m'$ of them. Joint acceptance implies at most $2k$ errors on that subset. On each conflict, exactly one basis matches. For fixed answers $u,v$ to opposite challenges $x,y$ the normalized success and error operators are
 \[
  S=(P_{xu}+P_{yv})/2,\qquad E=I-S,
@@ -742,10 +773,9 @@ Thus for every output $o$, the unnormalized accepting operator satisfies $Q_o\pr
  \le 2^{-n}f_0\operatorname{Tr}\Big(\sum_o M_o\Big)
  = f_0.
 \]
-Averaging over $D$ proves \eqref{eq:pooled}. Binomial thinning at $h=0$ gives error parameter $r/2=1-\beta$. The binomial Chernoff inequality then gives \eqref{eq:bnk}.\hfill$\square$
+Averaging over $D$ proves \eqref{eq:pooled}. For independent challenges, binomial thinning at $h=0$ gives error parameter $r/2=1-\beta$. The binomial Chernoff inequality then gives \eqref{eq:bnk}.\hfill$\square$}
 
-\IEEEtriggeratref{37}
-\begin{thebibliography}{44}
+\begin{thebibliography}{46}
 \providecommand{\url}[1]{#1}
 \csname url@samestyle\endcsname
 \providecommand{\newblock}{\relax}
@@ -851,6 +881,9 @@ A.~Molina, T.~Vidick, and J.~Watrous, ``Optimal counterfeiting attacks and
   pp. 45--64. [Online].
   Available: \url{https://arxiv.org/abs/1202.4010v1}
 \BIBentrySTDinterwordspacing
+
+\bibitem{behera2025}
+A.~Behera, O.~Sattath, and U.~Shinar, ``Noise-tolerant quantum tokens for {MAC},'' arXiv:2105.05016v4, 2025, Algorithm~4. [Online]. Available: \url{https://arxiv.org/abs/2105.05016v4}
 
 \bibitem{pastawski2012}
 F.~Pastawski, N.~Y. Yao, L.~Jiang, M.~D. Lukin, and J.~I. Cirac,
@@ -1068,7 +1101,28 @@ S.~Balachandran, A.~Narkawicz, C.~Mu\~noz, and M.~Consiglio,
 ``A geofence violation prevention mechanism for small UAS,''
 in \emph{Proc. ICAS}, 2018.
 
+\bibitem{xie2026pilingup}
+\BIBentryALTinterwordspacing
+S.~Xie, ``The piling-up lemma under limited independence: Sharp leakage bounds
+  for {Boolean} masking,'' Cryptology ePrint Archive, Paper 2026/3359, 2026.
+  [Online]. Available: \url{https://eprint.iacr.org/2026/3359}
+\BIBentrySTDinterwordspacing
+
 \end{thebibliography}
+
+% --- Author Biographies (uncomment and complete for camera-ready submission) ---
+% \begin{IEEEbiographynophoto}{Sicheng Xie}
+% is with the School of Computing and Data Science, The University of Hong Kong, Hong Kong, and with InQuantum.
+% \end{IEEEbiographynophoto}
+% \begin{IEEEbiographynophoto}{Yuanrui Guo}
+% is with the School of Astronautics, Northwestern Polytechnical University, Xi'an 710072, China.
+% \end{IEEEbiographynophoto}
+% \begin{IEEEbiographynophoto}{Yiming You}
+% is with the Department of Computer Science, Royal Holloway University of London, Surrey, UK.
+% \end{IEEEbiographynophoto}
+% \begin{IEEEbiographynophoto}{Yuqi Zhang}
+% is with Midea Group, Foshan, Guangdong, China.
+% \end{IEEEbiographynophoto}
 
 % --- Supplementary Material ---
 \clearpage
@@ -1081,6 +1135,9 @@ in \emph{Proc. ICAS}, 2018.
 \setcounter{table}{0}
 \setcounter{figure}{0}
 \renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thesectiondis}{\thesection.}
+\renewcommand{\thesubsection}{\thesection-\Alph{subsection}}
+\renewcommand{\thesubsectiondis}{\Alph{subsection}.}
 \renewcommand{\theequation}{S\arabic{equation}}
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thefigure}{S\arabic{figure}}
@@ -1108,18 +1165,18 @@ in \emph{Proc. ICAS}, 2018.
   \ifanonymous
     Anonymous Authors
   \else
-Sicheng Xie\textsuperscript{1,2}, Yuanrui Guo\textsuperscript{3}, Yiming You\textsuperscript{4}, and Yuqi Zhang\textsuperscript{5}\\[2mm]
+Sicheng Xie\textsuperscript{1,2}, Yuanrui Guo\textsuperscript{3,*}, Yiming You\textsuperscript{4}, and Yuqi Zhang\textsuperscript{5}\\[2mm]
 \small\textsuperscript{1}School of Computing and Data Science, The University of Hong Kong,\\\small Pokfulam Road, Hong Kong\\
 \small\textsuperscript{2}InQuantum\\
-\small\textsuperscript{3}Institute of Precision Guidance and Control,\\\small Northwestern Polytechnical University, Xi'an, China\\
+\small\textsuperscript{3}School of Astronautics, Northwestern Polytechnical University, Xi'an 710072, China\\
 \small\textsuperscript{4}Department of Computer Science, Royal Holloway University of London, Surrey, TW20 0EX, UK\\
-\small\textsuperscript{5}University of Bristol, Bristol, BS8 1UJ, UK\\
-\small\href{mailto:sicheng.xie@connect.hku.hk}{sicheng.xie@connect.hku.hk}
+\small\textsuperscript{5}Midea Group, Foshan, Guangdong, China\\
+\small\textsuperscript{*}Corresponding author: \href{mailto:gyrguo108@gmail.com}{gyrguo108@gmail.com}
 \fi
 \end{center}
 
 
-\noindent Sections~S1--S4 give the verification model, physical channels and timing. S5 distinguishes exchange-level reservations from actual starts. S6--S7 detail durable execution, the original A-only route control and the two-provider software tests. S8--S10 cover plant bounds, fault probes and feedback. S11 gives the common workload, timing comparison and geometry ablation. S12 reports a separate one-dimensional command governor.
+\noindent Sections~S1--S4 give the verification model, physical channels and timing. S5 distinguishes exchange-level reservations from actual starts. S6--S7 detail durable execution, the original A-only route control and the two-provider software tests. S8--S10 cover plant bounds, fault probes and feedback. S11 gives the common workload, timing comparison and geometry ablation. S12 compares two approaches to speed control. S13 extends the isolation calculation to multiple providers.
 
 \subsection*{Supplementary contents}
 \noindent\hyperref[SM-sec:chain]{\ref*{SM-sec:chain}\quad Evidence Chain and Notation}\dotfill\pageref{SM-sec:chain}\par
@@ -1133,7 +1190,8 @@ Sicheng Xie\textsuperscript{1,2}, Yuanrui Guo\textsuperscript{3}, Yiming You\tex
 \noindent\hyperref[SM-sec:repro]{\ref*{SM-sec:repro}\quad Scheduling Contract and Reproducible Evidence}\dotfill\pageref{SM-sec:repro}\par
 \noindent\hyperref[SM-sec:timingaudit]{\ref*{SM-sec:timingaudit}\quad Terminal Feedback and the Authorization-Time Envelope}\dotfill\pageref{SM-sec:timingaudit}\par
 \noindent\hyperref[SM-sec:new_eval]{\ref*{SM-sec:new_eval}\quad State Gate, Staged Handoff, and Sensitivity}\dotfill\pageref{SM-sec:new_eval}\par
-\noindent\hyperref[SM-sec:command_governor]{\ref*{SM-sec:command_governor}\quad Continuous One-Dimensional Command-Governor Extension}\dotfill\pageref{SM-sec:command_governor}\par
+\noindent\hyperref[SM-sec:command_governor]{\ref*{SM-sec:command_governor}\quad Command Scaling and Deadline-Constrained Approach}\dotfill\pageref{SM-sec:command_governor}\par
+\noindent\hyperref[SM-sec:federation]{\ref*{SM-sec:federation}\quad Availability Across Multiple Providers}\dotfill\pageref{SM-sec:federation}\par
 
 
 % --- sections/s1_evidence_and_notation ---
@@ -1170,7 +1228,7 @@ Providers \(A,B\) correspond to domains \(d_1,d_2\) in Section~\ref{SM-sec:hando
 The ideal joint bound is an analytical statement about the specified verification game. Exact Born probabilities describe a specified physical strategy. Sample counts describe finite Monte Carlo trials. The finite-state result concerns the declared transaction model. Mission trajectories concern the declared reference plant. The chain connects these evidence types through stated interfaces, while retaining their individual meanings.
 % --- sections/s2_quantum_bound ---
 \section{From the BB84 Verification Rule to the Joint Bound}\label{SM-sec:quantum}
-This section gives a self-contained payoff-operator derivation of the classical-verification ticket bound used in the main article, specialized to the profile used by the simulator. It also identifies the stronger joint-input reference used in the matched experiment.
+This section gives a self-contained payoff-operator derivation of the classical-verification ticket bound used in the main article, specialized to the independent-challenge reference. For the 33-qubit design, the main Appendix applies directly with $D=n$ throughout. The independent-challenge campaigns in Sections~\ref{SM-sec:stats} and~\ref{SM-sec:handover} retain their original parameters. It also identifies the stronger joint-input reference used in the matched experiment.
 
 \subsection{Preparation, Challenge, and Acceptance}
 For one qubit, let \(\theta\in\{0,1\}\) be the secret preparation basis and \(z\in\{0,1\}\) the secret bit, sampled independently and uniformly. The computational vectors are \(\ket0=(1,0)^{\mathsf T}\) and \(\ket1=(0,1)^{\mathsf T}\), where \(\mathsf T\) denotes transpose. Define the Hadamard matrix \(H\), preparation vector \(\ket{\psi_{\theta z}}\), and rank-one projector \(P_{\theta z}\) by
@@ -1371,6 +1429,34 @@ For the two illustrative profiles, $h$ and $k$ are the marginal 0.995 quantiles 
 
 % --- sections/s3_physical_probabilities ---
 \section{Physical Channels, Joint Outcomes, and Honest Acceptance}\label{SM-sec:physical}
+\subsection{Honest Acceptance With Random Loading}\label{SM-sec:loading}
+An attempted load starts with $N$ positions. In this calculation each survives independently with probability $s$, independently of its preparation. The terminal observes $J\sim\operatorname{Bin}(N,s)$ before the challenge. A load below $j_0$ fails, with no retry. If it qualifies, the terminal uses all $J$ positions. Write $H_j$ for \eqref{eq:honest} evaluated at $n=j$ with common allowances $h,k$, independent readout loss $\ell$ and matched-basis error $q$. Total probability gives
+\begin{equation}
+ P_{\rm ready}=\Prb[J\ge j_0],\qquad
+ H_{\rm load}=\sum_{j=j_0}^{N}\binom Nj s^j(1-s)^{N-j}H_j .
+ \label{SM-eq:load}
+\end{equation}
+Couple two consecutive load sizes by appending one position. With fixed allowances the two failure counts can only increase, so $H_{j+1}\le H_j$. Consequently $P_{\rm ready}H_{j_0}$ is an upper bound, with equality only if $H_j$ is constant on the qualifying support when readiness has positive probability.
+
+For $(N,j_0,s)=(3072,2317,0.776)$ and $(h,k,\ell,q)=(66,51,0.02,0.03)$ we obtain
+\[
+\begin{aligned}
+ P_{\rm ready}&=99.8056\%, & H_{j_0}&=99.5340\%,\\
+ H_{\rm load}/P_{\rm ready}&=99.1407\%, & H_{\rm load}&=98.9480\%.
+\end{aligned}
+\]
+Approximating every qualifying load by the minimum would give $P_{\rm ready}H_{j_0}=99.3405\%$. The exact average falls below a 99\% target even though the approximation exceeds it.
+
+We use the 22.4\% system loss reported for a different optical protocol~\cite{schiansky2023} as a sensitivity input and assign it entirely to loading. In this example, loading precedes the reference service clock. Post-challenge losses instead consume the readout allowance. A possible storage model is $\ell=1-\eta_{\rm read}\exp(-t_{\rm hold}/\tau_{\rm mem})$, with readout efficiency $\eta_{\rm read}$ and memory lifetime $\tau_{\rm mem}$. The numerical example fixes $\ell$ directly. To check \eqref{SM-eq:load} independently, put $p=(1-\ell)q/2$. Given $i$ counted errors among $j$ positions, each remaining position is erased with probability $\ell/(1-p)$. Thus
+\[
+ H_j=\sum_{i=0}^{\min(k,j)}\binom ji p^i(1-p)^{j-i}
+ F(j-i,h,\ell/(1-p)).
+\]
+This expression and \eqref{eq:honest} agree to within $10^{-12}$ in absolute probability across the qualifying sizes. Neither calculation includes setup time, signing, or the probability of timely entry.
+
+\paragraph{Post-challenge loss.}
+The 22.4\% system loss reported for another optical protocol~\cite{schiansky2023} illustrates a limit of extrapolation. If each of 2,048 positions instead incurred this loss independently after the challenge, 99\% honest pass would require $h\ge503$ even before considering errors. Whenever $D\le2h$, the holder can split the conflicting coordinates between the two erasure masks and measure every remaining answer in its requested basis. This gives at least $\Prb[D\le1006]=21.96\%$ dual acceptance. The result concerns the present verification rule and does not assess the security of the cited experiment.
+
 \subsection{Normalized Noise Channels}
 Let \(\rho\) be a one-qubit density matrix, let \(d,f,\ell\in[0,1]\) denote depolarizing, phase-flip, and erasure probabilities, respectively, and let \(Z=\operatorname{diag}(1,-1)\). The scalar \(f\) without arguments is the phase-flip probability; the function \(f(\theta,z;x,u)\) retains its acceptance-predicate definition in~\eqref{SM-eq:predicate}. The two state channels are
 \begin{equation}
@@ -2000,6 +2086,13 @@ r_x=e_x+v_{\max}\tau_n^+/1000.
 \end{equation}
 The division by \(1000\) converts the age to seconds. The endpoint requires the conservative age to fit its freshness budget and the entire interval to fit the permitted entry region. The sweep checks six actual ages \(0,50,96,100,104,150\) ms, two source-error extremes, two receiver-error extremes, and two position-error extremes: \(6\times2\times2\times2=48\) cases. Each actual age is covered and each true position is enclosed.
 
+\paragraph{Extension to a rectangular entry region.}
+For a fixed portal frame, let coordinate $j$ have position error at most $e_j$ and signed velocity in $[l_j,u_j]$ over the entire sample interval. For each measured age, let $L_j,U_j$ be the minimum and maximum of the four products of $\{l_j,u_j\}$ with $\{\tau_n^-,\tau_n^+\}$. Integrating velocity over the unknown age places the displacement between these extrema, since the average velocity lies in the same band. Thus the coordinate interval is
+\[
+ [\hat x_{s,j}-e_j+L_j,\ \hat x_{s,j}+e_j+U_j].
+\]
+If the actual check is within $b_j$ of the portal center on axis $j$, a sufficient half-width is $b_j+2e_j+\sup_{\hat\tau}(U_j-L_j)$ by the interval-width argument of Proposition~\ref{prop:direction}. Taking the Cartesian product needs no independence assumption. A symmetric transverse speed band $[-w_j,w_j]$ contributes $2w_j\tau_n^+$ to the width. In this example only the forward component has a positive lower bound. This geometric extension assumes known component bounds and supplies no attitude or wind model.
+
 \subsection{Cancellation Distance and Two Mission Deadlines}
 From this point, plant times are in seconds. Let \(x_0=-120\) m be initial position, \(x_e=0\) m the corridor entrance, \(v=6\) m/s approach speed, and \(a_b=2\) m/s\(^2\) braking magnitude. Let \(m_b=15\) m be the boundary margin, \(e_x=2\) m the position-error bound, \(\bar\tau_n=0.1\) s the accepted navigation-age bound, and \(\tau_f=0.1+0.05=0.15\) s detection-plus-containment budget. The age budget already includes the clock correction in~\eqref{SM-eq:age}. Define the guard distance \(d_g\) and latest conservative cancellation time \(T_{\rm cancel}\):
 \begin{align}
@@ -2439,14 +2532,14 @@ Every honest destination uses a zero request offset. Each provider has separate 
 \[
  (0.4,3.5,5,7,9,10.5,11.95,12,12.05,13,15,16.5,20.5,22.5)\ {\rm s}.
 \]
-At 120 m, six cells tie the trip at the issue floor and are excluded. Of 1,080 assignments, 417 qualify at the earliest issue and 414 qualify at 420 ms. The reference service factor $0.95(0.98)^5(0.999)^{64}$ therefore brackets the population entry probability between 30.8761\% and 31.0998\% up to rounding. The analytical lower bound exceeds the classical ceiling by 11.0705 percentage points. A finite estimate such as 31.154\% can exceed the population upper bound through sampling variation.
+At 120 m, six cells tie the trip at the issue floor and are excluded. Of 1,080 assignments, 417 qualify at the earliest issue and 414 qualify at 420 ms. The 64-qubit reference service factor $0.95(0.98)^5(0.999)^{64}$ therefore brackets the population entry probability between 30.8761\% and 31.0998\% up to rounding. The analytical lower bound exceeds the classical ceiling by 11.0705 percentage points. At the upper endpoint $p=0.310998$, the binomial standard error for one destination is $100\sqrt{p(1-p)/200{,}000}\approx0.104$ percentage points. This gives the sampling scale for each marginal rate. The two destinations share flight draws, so the minimum of their sample rates has a different sampling distribution.
 
-For each destination $i$, let $P_i$ count priority-path entries and $Q_i(\Delta_c)$ secondary entries. The latter substitutes $270$ ms plus $\Delta_c$ for private release and then reuses the same reply and delivery draws. Use $\min_i(P_i+Q_i)/(2N)$, averaging over the fair coin before minimizing. The optimistic release schedule has no processing cost and assumes peer cooperation for every finite delay. The separate attack campaign in Section~\ref{SM-sec:handover} varies spend-notice propagation $\Delta$ with a second-request offset. Its empirical rates do not define $\varepsilon$.
+For each destination $i$, let $N_i^{\rm pri}$ and $N_i^{\rm sec}(\Delta_c)$ count entries in $N=200{,}000$ trials on the priority and secondary paths, respectively. The secondary path substitutes $270$ ms plus $\Delta_c$ for private release and then reuses the same reply and delivery draws. The estimate is $\min_i\{[N_i^{\rm pri}+N_i^{\rm sec}(\Delta_c)]/(2N)\}$. This averages over the fair coin before taking the minimum. The optimistic release schedule has no processing cost and assumes peer cooperation for every finite delay. The separate attack campaign in Section~\ref{SM-sec:handover} varies spend-notice propagation $\Delta$ with a second-request offset. Its empirical rates do not define $\varepsilon$.
 
 \begin{table}[htbp]\centering\small
 \caption{Paired Counts by Distance and Selected Provider, 200,000 Tasks per Destination}\label{SM-tab:distance}
 \begin{tabular}{@{}rrrrrrrr@{}}\toprule
-& Wait &\multicolumn{2}{c}{Token}&\multicolumn{2}{c}{Priority}&\multicolumn{2}{c}{Secondary, 1 s}\\
+& Wait &\multicolumn{2}{c}{64-qubit token}&\multicolumn{2}{c}{Priority}&\multicolumn{2}{c}{Secondary, 1 s}\\
 \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
 $D_0$ (m)& cells & A&B&A&B&A&B\\\midrule
 40&42&4,610&4,586&4,894&4,870&1,906&1,898\\
@@ -2457,6 +2550,8 @@ $D_0$ (m)& cells & A&B&A&B&A&B\\\midrule
 \end{tabular}
 \end{table}
 The second column counts combinations with positive waiting time out of 72. Infeasible assignments receive zero credit. We add the issue and lag in integer milliseconds before comparing the sum with the trip. A nominal tie is always excluded. For example, computing $0.3+L$ with a rounded floating-point delay could place a tied permit just before the trip. At 120 m and 1 s, the standard deviations of the within-domain paired differences across 20 replications were 0.211 and 0.194 percentage points. They measure simulation variation conditional on the workload.
+
+For the 33-qubit design the same uniform draw is compared with the new pass probability in \eqref{eq:honest}. The start counts are 171,441 and 171,790. With one erasure per provider, the first lengths certified by \eqref{eq:pooled} at the common target $\beta^{64}$ are 69 independent and 33 complementary qubits. This saves 52.17\% at equal erasure tolerance, or 48.44\% relative to the 64-qubit reference with zero tolerance.
 
 For Table~\ref{tab:quantum}, the simulated start counts are $(170302,170653)$ and $(169973,170324)$, with entry counts $(65994,66024)$ and $(65867,65900)$. At fixed pipeline and independent token pass probability $H$, admission scales by $H$ and the reach rate is $H R_{\rm pass}+(1-H)R_{\rm no}$. Changing $n$ can change the pipeline through the submission deadline.
 
@@ -2883,12 +2978,12 @@ Unmod.\ ramp & 462, 402+18 & 207, 78+9 & 407, 42+10 & 345, 0+6 & 200, 0 & 361, 0
 \subsection{Reproducibility}
 
 \label{SM-replay}
-The replay scripts, pinned dependencies and reference outputs are available in the project repository under \path{quantum_avionics/reproduce}:\par
+The project repository uses the following directory for replay scripts, pinned dependencies and reference outputs \path{quantum_avionics/reproduce}:\par
 \noindent\url{https://github.com/SichengXIE/matlab/tree/main/quantum_avionics/reproduce}
 
-With Python 3.12, install the packages in \path{requirements.txt} and run \path{verify_replays.py} from that directory. The numerical replay computes the eligibility counts, admission bounds, delay map in Fig.~\ref{fig:map} and two-threshold examples. The signed integration test uses temporary journals to check the selected route, directional geometry and stale permits after restart. The verifier compares both outputs with the archived reference values and checks the matched service comparison and two-domain state model. The separate MATLAB experiment in Section~\ref{SM-sec:command_governor} uses \path{matlab/run_geofence_1d.m}.
+With Python 3.12, install the packages in \path{requirements.txt} and run \path{verify_replays.py} from that directory. The numerical replay includes the 33-qubit honest replay. The scripts \path{check_complementary.py} and \path{check_paced_approach.py} check the token lengths and the coasting policy, respectively. The numerical replay also computes the eligibility counts, admission bounds, delay map in Fig.~\ref{fig:map} and two-threshold examples. The signed integration test uses temporary journals to check the selected route, directional geometry and stale permits after restart. The companion script \path{extension_checks.py} checks the loading probabilities, integrates the continuous approach independently and evaluates the federation ceilings. The verifier compares the outputs with the archived reference values and checks the matched service comparison and two-domain state model. The separate MATLAB experiment in Section~\ref{SM-sec:command_governor} uses \path{matlab/run_geofence_1d.m}.
 
-\section{Continuous One-Dimensional Command-Governor Extension}
+\section{Command Scaling and Deadline-Constrained Approach}
 \label{SM-sec:command_governor}
 \subsection{Speed Limit and Predictive Command Scaling}
 While a permit is pending, the state gate uses \eqref{eq:margin} to decide when to revoke entry and brake. We test whether scaling the approach command can preserve stopping distance before that decision. Following Balachandran et al.~\cite{balachandran2018}, let \(d=x_b-x\) be signed clearance and \(c=\max\{v,0\}\) the closure speed. For update interval \(\Delta_p\), braking deceleration \(a_b\), and position standard deviation \(\sigma_p\), the required clearance and speed limit are
@@ -3168,4 +3263,152 @@ Governed & None & \(0.6515\) & \(0.1282\) & \(1.66\times10^{-4}\) \\
 \bottomrule
 \end{tabular*}
 \end{table}
+\clearpage
+\subsection{A Continuous Approach With an Entry Deadline}\label{SM-sec:approach}
+We now use the 120 m workload of Section~\ref{SM-sec:new_eval}. The preceding MATLAB example starts from rest and scales a pilot command. Here the aircraft starts at cruise speed and follows a prescribed trajectory until it receives permission or must brake. A permit can still be useful after 12 s if issued on time. The 22 s deadline applies to the actual entry.
+
+\paragraph{What changes under deceleration.}
+Write $d=x_e-x(t)$ and $v=v(t)$. Let $A$ bound the magnitude of deceleration during waiting and let $a$ be the guaranteed backup braking rate. These parameters describe different phases. For $-A\le\dot v\le0$ and actual age $\tau$,
+\begin{equation}
+ v\tau\le x(t)-x(t-\tau)\le v\tau+\tfrac12 A\tau^2 .
+ \label{SM-eq:agebracket}
+\end{equation}
+Indeed $v\le v(t-r)\le v+Ar$ for $0\le r\le\tau$. Integrating gives both bounds, including samples that precede the onset of slowing. For nonnegative speed, a conservative measured reserve including one monitor period is
+\begin{equation}
+ R_s=x_e-\hat x_s-e_x-v(\tau_n^++h_s+\tau_f)
+      -\tfrac12 A(\tau_n^+)^2-\frac{v^2}{2a}-m .
+ \label{SM-eq:rs}
+\end{equation}
+A nonnegative value covers the next check, response and stop if speed cannot increase before braking. At $A=3$ m/s$^2$ the extra allowance is at most 0.015 m. The bound on $A$ must hold over the sample history, independently of the guarantee on $a$.
+
+\paragraph{A nominal trajectory with a fixed allowance.}
+For the timing comparison only, assume exact trajectory tracking, unbiased measurements, zero actual clock offset and the original fresh sample ages. Retain the design margins in the plan. Set $A=a$ numerically, $\bar\tau=0.1$ s, $c=m+e_x+A\bar\tau^2/2$ and $\lambda=h_s+\tau_f+2\delta_n=0.204$ s. Since $\tau_n^+=\tau+2\delta_n$, the lower inequality in \eqref{SM-eq:agebracket} gives
+\begin{equation}
+ R_s\ge d-B(v),\qquad B(v)=c+\lambda v+\frac{v^2}{2a}.
+ \label{SM-eq:planned}
+\end{equation}
+Indeed, the difference $R_s-[d-B(v)]$ equals
+\[
+ x(t)-x(t-\tau)-v\tau+\tfrac12 A\bigl[\bar\tau^2-(\tau_n^+)^2\bigr].
+\]
+Both terms are nonnegative because the aircraft is slowing or cruising and $\tau_n^+\le\bar\tau$. In particular, $d=B(v)$ suffices under these nominal assumptions. Equating the delayed measurement to a constant-speed extrapolation during deceleration would lose this distinction.
+
+\begin{smproposition}[Time available while following the envelope]
+Suppose $D_0>B(v_0)$ and the aircraft cruises at $v_0$ until $t_b=(D_0-B(v_0))/v_0$. Maintaining $d=B(v)$ thereafter determines a unique acceleration and elapsed time to any $0<v\le v_0$:
+\begin{equation}
+ \dot v=-\frac{v}{\lambda+v/a},\qquad
+ t-t_b=\lambda\log(v_0/v)+(v_0-v)/a .
+ \label{SM-eq:ride}
+\end{equation}
+\end{smproposition}
+\begin{proof}
+Differentiate $d=B(v)$ using $\dot d=-v$. Since $B'(v)=\lambda+v/a>0$, the derivative is unique and lies between $-a$ and zero. Integrating $dt/dv$ proves the time formula. Its right side decreases strictly with $v$, so each finite elapsed time has one positive speed.
+\end{proof}
+Continuous actuation allows the controller to start slowing at $t_b$ and maintain equality in \eqref{SM-eq:planned}. The sampled binary monitor instead trips on equality. Waiting until that trip to begin continuous slowing can consume part of the planned reserve.
+
+\paragraph{Entry after delivery.}
+For a positive speed floor $v_f$, stop waiting at the time given by \eqref{SM-eq:ride} with $v=v_f$, with braking taking priority at equality. The limiting case $v_f\downarrow0$ has no finite floor time. In every case waiting ends by $T_s-\delta_f$ with a brake command if the flight is still uncommitted. At delivery $t_d=I(t_i)+L$, obtain $(d_d,v_d)$ from cruise or \eqref{SM-eq:ride}. With acceleration $a_c=2$ m/s$^2$ up to $v_0$, let $v_e$ be the crossing speed and $t_a$ the time spent accelerating. Then
+\begin{equation}
+\begin{aligned}
+ v_e&=\min\{v_0,\sqrt{v_d^2+2a_c d_d}\},\qquad t_a=(v_e-v_d)/a_c,\\
+ t_e&=t_d+t_a+\frac{d_d-(v_e^2-v_d^2)/(2a_c)}{v_e}.
+\end{aligned}\label{SM-eq:cross}
+\end{equation}
+The last term is the remaining cruise time and vanishes if the speed cap is never reached. Reject a late or absent permit and require $I(t_i)+\delta_f<T_g$ and $t_e+\delta_f<T_s$. A permit that cannot meet the crossing deadline is declined while braking remains feasible.
+
+For the nominal grid $d_d\ge17$ m and $v_0\le11$ m/s. The last 100 ms before entry therefore fall entirely within the authorized approach. Its speed on that interval lies in $[v_e-0.2,v_e]$ in m/s. For a check at crossing, even adding $0.05v_e$ of spatial allowance gives a required half-width at most $4+0.15v_e-0.092(v_e-0.2)\le4.6564$ m. This uses the predicted final speed under exact tracking, not the minimum waiting speed. A real controller would need certified bounds through entry.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Nominal eligibility at two issue times (1,080 assignments). The classical ceiling and both token intervals use the same waiting rule under isolation. Rates are percentages.}
+\label{SM-tab:governor}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Waiting rule & 300 ms & 420 ms & Classical & 64 qubits & 33 qubits\\\midrule
+Sampled binary reference &417&414&19.806&30.876--31.100&32.901--33.139\\
+Continuous, 5 m/s floor &540&531&25.500&39.602--40.273&42.199--42.914\\
+Continuous, 2 m/s floor &687&684&32.306&51.013--51.236&54.358--54.596\\
+Continuous, zero-floor limit &864&864&40.500&64.437&68.662\\
+Sampled, 3 m/s coast &864&864&40.500&64.437&68.662\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{From counts to probabilities.}
+An earlier delivery starts acceleration while the later branch is still cruising or slowing. The earlier branch has at least as much speed and progress when the later branch begins to accelerate. The same acceleration and speed cap preserve that ordering. The floor deadline is independent of delivery. Consequently the eligible counts $N_{420}$ and $N_{300}$ bracket every successful issue time in the reference pipeline. Under its independence assumptions, with $p_s=0.95(0.98)^5H$ for the corresponding token in Section~\ref{sec:services},
+\[
+ p_s N_{420}/1080\le\Prb(Y_i=1)\le p_s N_{300}/1080 .
+\]
+Table~\ref{SM-tab:governor} reports the resulting timing bounds to three decimals. The zero-floor limit assumes tracking at arbitrarily low speeds. Section~\ref{SM-sec:coasting} attains the same counts on this grid with a positive waiting speed.
+
+\paragraph{Comparison under the same waiting rule.}
+Slowing the aircraft also gives classical providers more time. To compare like flights, assume both providers remain isolated throughout the extended waiting period, with the same 1\% duplicate budget as in Section~\ref{sec:services}. For each row the common eligibility event is now timely entry at the earliest issue under that row's trajectory. Its probability is $g=N_{300}/1080$. The counting argument of Corollary~\ref{cor:flight} therefore gives a classical ceiling of $(g+0.01)/2$. With a 2 m/s floor, the ceiling rises from 19.806\% to 32.306\%, while the token lower bound rises from 30.876\% to 51.013\%. The resulting separation is 18.707 percentage points. If the extra time permits coordination, the isolation premise no longer applies.
+
+For an independent check we integrated $(\dot d,\dot v)$ from the continuous switch and compared the remaining distance with the distance traversable by $T_s-\delta_f$. The differential and closed-form classifications agreed for all speeds, braking classes and lags at 300, 360 and 420 ms. Equation~\eqref{SM-eq:planned} covers the three nominal ages with the same envelope.
+
+\subsection{Coasting While Awaiting a Permit}\label{SM-sec:coasting}
+To separate the effect of waiting from token length, retain the sampled monitor and the nominal tracking assumptions of Section~\ref{SM-sec:approach}. In SI units, cruise at $v_0$ until $b$, decelerate at $A=1$ to $w=3$, then hold $w$ until approval or revocation. Target a remaining distance of 25~m at $T=17$~s by setting
+\[
+ b=h_s\left\lfloor\frac{1}{h_s}\left(\frac{D_0-25-wT}{v_0-w}
+                  -\frac{v_0-w}{2A}\right)\right\rfloor .
+\]
+The six cruise speeds give $25\le d(T)\le25.25$~m. With $s=t-0.1$ and cruise extended to negative time, the pending speed bound $v^+=v(s)$ gives
+\[
+ R-h_s v^+\ge d(s)-19-0.40v(s)-v(s)^2/2 .
+\]
+Here 19~m covers the 15~m reserve and two 2~m position allowances. The right side decreases during cruise and coasting and increases during deceleration. Evaluating it at $s=b$ and $s=16.9$ gives at least 0.60~m through $T$.
+
+The last qualifying lag is 16.2~s. Even a 420~ms issue reaches a monitor tick by 16.65~s. Starting the authorized acceleration at 17~s and capping speed at 6~m/s already gives $t_e\le17+1.5+(25.25-6.75)/6<21.584$~s. Earlier approval only advances entry. The same final speed interval as in Section~\ref{SM-sec:approach} fits the entry region. The next lag arrives no earlier than 20.5~s, by which time continued coasting would leave at most 14.75~m and the monitor would already have revoked permission.
+
+Thus 12 of 15 lags qualify in each of 72 cells at every modeled issue time. Substituting $864/1080$ for $414/1080$ in \eqref{eq:lower} gives 64.44\% for the 64-qubit reference and 68.66\% for the 33-qubit design. Under isolation through the extended useful window the classical ceiling is 40.50\%, giving separations of 23.94 and 28.16 percentage points, respectively.
+
+\clearpage
+\section{Availability Across Multiple Providers}\label{SM-sec:federation}
+\subsection{A Single Risk Budget for the Federation}
+Let $M\ge2$ and let $p_i$ denote the probability of a durable start by a common deadline when destination $i$ is required. As in Section~\ref{sec:activation}, destination choice is independent of assignment at issuance. Assume a \emph{single} joint experiment preserves all $M$ local marginals under isolation. For entry, it must also preserve their joint laws with the common flight and lag through the last useful start. Separate pairwise comparisons need not give such a joint experiment.
+
+\begin{smproposition}[Availability under isolation]
+Let $K$ count starting providers in the joint experiment and suppose $\Prb(K\ge2)\le\varepsilon$. If each entry requires its own start and the same eligibility event $\mathcal G$, then
+\begin{equation}
+ \min_i p_i\le\frac{1+(M-1)\varepsilon}{M},\qquad
+ \min_i\Prb(Y_i=1)\le\frac{g+(M-1)\min(g,\varepsilon)}{M},
+ \quad g=\Prb(\mathcal G).
+ \label{SM-eq:federated}
+\end{equation}
+\end{smproposition}
+\begin{proof}
+Pointwise, $K\le1+(M-1)\mathbf1_{\{K\ge2\}}$. No entry is possible outside $\mathcal G$. Inside it, at most one entry is possible unless at least two providers start. Hence
+\[
+ \sum_i Y_i\le\mathbf1_{\mathcal G}+
+ (M-1)\mathbf1_{\mathcal G\cap\{K\ge2\}} .
+\]
+Take expectations and use the minimum no greater than the mean. The intersection has probability at most $\min(g,\varepsilon)$ without assuming independence.
+\end{proof}
+For ideal reliable service the first inequality is tight under a budget averaged over issuance. With probability $\varepsilon$ all providers are eligible and otherwise exactly one is chosen uniformly. A guarantee for every issued credential would change the admissible assignments. The second inequality is an upper bound for the chosen physical policy. We do not assume it is attainable.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Classical ceilings with a 1\% federation-wide budget and $g=417/1080$. Values are rounded to three decimals.}
+\label{SM-tab:federated}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Providers & Minimum service rate ceiling (\%) & Minimum entry rate ceiling (\%)\\\midrule
+2 &50.500&19.806\\
+3 &34.000&13.537\\
+4 &25.750&10.403\\
+5 &20.800&8.522\\
+8 &13.375&5.701\\
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{SM-tab:federated} holds flight eligibility fixed. To evaluate a different controller one must replace $g$ for every scheme. The reference quantum comparison uses 64 qubits and two providers throughout. A two-provider risk guarantee alone does not establish the same federation-wide budget.
+
+\subsection{When Signed Releases Are Available}
+Consider a policy that draws a uniform priority order independently of the required route. Each higher-ranked provider must have closed its option irrevocably before a lower rank may proceed. Let $P_i$ be the immediate entry probability at destination $i$ and $Q_i(z)$ its probability when the last required release is available at $270$ ms plus $z$, followed by the same reply path as in Section~\ref{sec:frontier}. For $M=2$, the corresponding sample estimates in Supplementary Section~\ref{SM-sec:new_eval} are $N_i^{\rm pri}/N$ and $N_i^{\rm sec}(z)/N$. Assume reliable release delivery, identical per-hop delay $\Delta_c$ and no additional processing cost. Conditioning on the required rank gives
+\[
+ \rho_i^{\rm parallel}=\frac{P_i+(M-1)Q_i(\Delta_c)}{M},\qquad
+ \rho_i^{\rm serial}=\frac{P_i+\sum_{r=1}^{M-1}Q_i(r\Delta_c)}{M}.
+\]
+These are probabilities averaged over rank before taking the minimum across destinations. Parallel releases incur one propagation interval, while serial releases accumulate one interval per preceding rank. For $M=2$ both recover the same comparator. If no release can arrive, only the first rank contributes and the rate becomes $P_i/M$. The isolation ceilings apply to all policies satisfying the joint-experiment assumptions.
 \end{document}
