@@ -1,4 +1,4 @@
-"""Run from a checkout of gyr-z/matlab. Fail on missing or changed outputs."""
+"""Run from a checkout of SichengXIE/matlab. Fail on missing or changed outputs."""
 import math
 import re
 import subprocess
@@ -15,9 +15,10 @@ def run(name):
                                    cwd=here, text=True)
 
 
-for name in ('numerical_replay', 'signed_integration'):
+for name in ('numerical_replay', 'signed_integration', 'extension_checks',
+             'check_complementary', 'check_paced_approach'):
     actual = run(name)
-    expected = (here / 'expected_results' / (name + '.txt')).read_text()
+    expected = (here / 'expected_results' / (name.removeprefix('check_') + '.txt')).read_text()
     if number.sub('#', actual).split() != number.sub('#', expected).split():
         raise ValueError(name + ' output structure changed')
     for a, b in zip(number.findall(actual), number.findall(expected), strict=True):

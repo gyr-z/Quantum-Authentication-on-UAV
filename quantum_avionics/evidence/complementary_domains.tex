@@ -1,0 +1,146 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=23mm,bottom=23mm,headheight=16pt]{geometry}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{173250}
+\definecolor{sea}{HTML}{006F69}
+\definecolor{subtle}{HTML}{42596C}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={Complementary BB84 challenges for two UAV service domains}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}UAV CORRIDOR ADMISSION\quad / \quad RESEARCH NOTE}
+\fancyhead[R]{\sffamily\small\color{sea}21 DEC 2026}
+\fancyfoot[L]{\footnotesize\color{subtle}双域授权研究附注 \quad / \quad Two-provider model \quad $\cdot$ \quad 8f8a098 + local studies}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage\ / 4}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\heading}[2]{{\LARGE\bfseries\color{ink}#1\par}{\large\sffamily\color{sea}#2\par}\vspace{3pt}}
+\newcommand{\block}[1]{\par\medskip{\bfseries\color{ink}#1\par}}
+\newcommand{\en}[1]{{\small\color{subtle}#1\par}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\pair}{\mathrm{pair}}
+\newcommand{\iid}{\mathrm{iid}}
+\renewcommand{\arraystretch}{1.15}
+\raggedbottom
+\begin{document}
+\heading{双域互补挑战下的量子票据资源需求}{How many BB84 qubits do two isolated providers need?}
+\textbf{建议优先验证 33 个量子比特、每个验证方允许一次擦除的配置。}
+相较现稿 64 位零擦除基准，所需已装载量子比特减少 48.44\%，双接受概率上界由 0.76985\% 降至 0.73816\%。若只要求满足 1\% 预算，32 位即可容许一次擦除。若无需容忍擦除，30 位即可满足 1\% 预算。
+\en{With one allowed erasure per verifier, 33 qubits preserve the stronger 64-qubit reference guarantee. Under a 1\% budget, 32 qubits suffice with one erasure and 30 suffice with none. The resource unit is a loaded qubit. The preparation alphabet remains the four BB84 states.}
+
+\block{一张票，两种互补读出 \quad / \quad One token, two complementary readouts}
+签发者独立均匀抽取制备基 $\theta$ 和数据 $z$，生成一份 $\bigotimes_j H^{\theta_j}|z_j\rangle$。为本次任务独立抽取均匀串 $r$ 并在签发时绑定
+\[
+   x_A=r,\qquad x_B=r\oplus 1^n,\qquad D=d_H(x_A,x_B)=n.
+\]
+每域仍看到均匀挑战，改变的是两域之间的相关性。资格在签发时已指定两域，实际所需航线仍由外部条件决定。诚实持有人仅向选定域出示一次。两域分别在本域挑战基与制备基一致的未擦除位置核对结果，统计全部擦除，拒绝任意匹配基错误。
+\en{The issuer draws independent uniform basis and data strings, then binds a fresh, independent mask and its complement to the two named domains. Each marginal challenge is uniform. The route remains exogenous. Each verifier counts every erasure and checks nonerased bits wherever its challenge matches the hidden preparation basis. One honest presentation consumes the token.}
+
+\block{证书要求的长度 \quad / \quad First length certified by each bound}
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+&\multicolumn{2}{c}{1\% 预算 / Budget}&\multicolumn{2}{c}{原 64 位上界 / Reference cap}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+$h$ & 独立 / IID & 互补 / Paired & 独立 / IID & 互补 / Paired\\
+\midrule
+0&61&30&64&31\\
+1&65&32&69&\textbf{33}\\
+2&69&34&73&35\\
+\bottomrule
+\end{tabular}
+\end{center}
+$h$ 为每域擦除上限。第二组要求不超过 $\beta^{64}$。表中给出指定上界足以证明的长度，不主张所有量子协议的最小值。经典上界的比较始终使用同一个 1\% 风险预算。
+\en{Here $h$ is the erasure allowance at each verifier. The second target is $\beta^{64}$. The entries are sufficient lengths within the stated certificates. They do not establish a universal resource minimum. All flight comparisons retain the same 1\% risk budget.}
+\newpage
+\heading{双接受概率的条件上界}{A certificate for arbitrary joint measurements}
+\block{命题 \quad / \quad Proposition}
+在单次理想签发、制备记录保密、每域只固定一份回答且固定前无私密反馈的条件下，给定与制备独立的挑战对 $x_A,x_B$，两域各自允许 $h$ 次擦除及零个错误。令
+\[
+ c=\frac{1+1/\sqrt2}{2},\qquad \beta=\frac{1+c}{2},\qquad
+ D=d_H(x_A,x_B).
+\]
+\[
+ \boxed{\Prob(A_A\cap A_B\mid x_A,x_B)\le c^{(D-2h)_+}.}
+\]
+\en{For a single ideal issuance with a private record and one fixed answer per verifier before any private feedback, the bound holds for any pair of challenges independent of the preparation. Each answer may contain up to $h$ erasures and no checked bit errors.}
+
+\block{证明 \quad / \quad Proof}
+固定一对完整回答 $y$，含各自的擦除位置。记 $P_{b,t}=H^b|t\rangle\langle t|H^b$。对每个位置，将所有能使两域同时通过的制备态按原先验概率 $1/4$ 相加，得到未归一化算子 $W_{j,y}$。当该位挑战互补且两域均回答时，
+\[
+ W_{j,y}=\tfrac14(P_{x_{A,j},y_{A,j}}+P_{x_{B,j},y_{B,j}}),
+ \qquad \|W_{j,y}\|_\infty=\tfrac{1+1/\sqrt2}{4}=\tfrac c2.
+\]
+其余位置用完整制备平均 $I/2$ 作上界。两组擦除集合的并集至多覆盖 $2h$ 位。对每一对有效回答，独立制备与逐位谓词给出
+\[
+ W_y=\bigotimes_j W_{j,y}\preceq 2^{-n}c^{(D-2h)_+}I .
+\]
+任意联合测量的回答算子满足 $M_y\succeq0,\ \sum_y M_y\preceq I$，其中可省略无效输出。代入 $\sum_y\tr(M_yW_y)$，利用 $\tr I=2^n$ 即得结论。该界逐输出成立，允许两份擦除集合各不相同，也允许与测量结果相关。
+\en{Fix each complete pair of reports, including its masks. At each unerased disagreement the compatible preparation operator has norm $c/2$ by the overlap of the two basis states. Every other factor is bounded by the full preparation average $I/2$. The union of the masks covers at most $2h$ coordinates. The resulting operator inequality holds separately for each output. Summing against a joint POVM proves the claim without any independence assumption on reported masks.}
+
+\block{推论 \quad / \quad Consequences}
+\[
+ U_{\iid}(n,h)=2^{-n}\sum_{d=0}^n\binom nd c^{(d-2h)_+},
+ \quad U_{\pair}(n,h)=c^{(n-2h)_+}.
+\]
+对目标 $0<\eta<1$，互补规则的证书长度为 $2h+\lceil\log(\eta)/\log(c)\rceil$。独立规则在 $h=0$ 时还原为 $\beta^n$。
+\en{Averaging over independent challenges gives the binomial sum. Complementary challenges fix $D=n$ and give the stated length by taking logarithms. The zero-erasure case specializes the known BB84 overlap argument [1,2].}
+\newpage
+\heading{从票据验证到航电准入}{Composition with durable starts and a flight deadline}
+\block{从验证到启动 \quad / \quad From verification to a durable start}
+保留现稿的响应关闭时钟、来源认证和本域持久化日志。签发时绑定票号、任务、两域与航线、策略版本、互补串映射和阈值。每域只接受本域绑定挑战，重启沿用同一记录。签名消息另含本次请求的随机数。若映射或上下文不符则拒绝。机载网关核验签名证明，飞控独立检查撤权与几何条件。
+\en{Bind the token, mission, routes, domains, challenge assignment, policy version and thresholds at issuance. Authenticate each request with a fresh nonce. Persist one challenge and one answer per domain across restarts. A fresh nonce never creates another trial. The aircraft continues to check classical evidence, revocation and geometry.}
+
+本地提交依赖本域验收，故 $S_i\subseteq A_i$。在原稿可信签发、签名真实、日志不可回滚的模型下，$\Prob(S_A\cap S_B)\le U_{\pair}$。保留 250 ms 关闭时间，2 ms 时钟误差与 258 ms 私密计算阈值。按真实时间计，回答须在 252 ms 前提交，最早私密输出不早于 256 ms。
+\en{Each durable start requires a local acceptance. The same bound therefore applies to two starts under trusted issuance, authentic receipts and non-rollback logs. The clock budget leaves a 4 ms separation between response closure and private output. The proof permits both challenges to be known. It certifies no particular physical measurement time.}
+
+\block{诚实下界 \quad / \quad Honest entry lower bound}
+已装载单票，擦除率 $\ell=0.001$，各位独立，匹配基误码率为零。诚实验收率、服务成功率及等待策略的可行份额分别为
+\[
+ H_{n,h}=\sum_{j=0}^h \binom nj\ell^j(1-\ell)^{n-j},
+ \quad p_s=0.95(0.98)^5H_{n,h},\quad g=\frac{864}{1080}.
+\]
+\en{Start with a loaded token. Assume independent honest erasures, no matched-basis errors, the original five transmissions and service availability, and independence of the service and flight draws. All tested lengths meet the timing model since $3(60)+8+0.02(69)+2=191.38<250$ ms.}
+
+采用配套正速度等待研究中的 3 m/s 等待策略。120 m 起始，50 ms 监控，22 s 入场截止。对全部 72 种飞行条件，300--420 ms 签发范围内均有相同的 12 档交付满足要求。两域须持续隔离到最后有效启动时刻。记 $Y_i$ 为按时准入事件。经典两域准入的并集包含于共同可行事件，交集要求双启动，故概率之和至多 $g+0.01$。于是
+\[
+ L_Q=g p_s,\qquad U_C=(g+0.01)/2=0.405,\qquad
+ \min_i\Prob(Y_i^Q)-\min_i\Prob(Y_i^C)\ge L_Q-U_C .
+\]
+\en{Both schemes use the same 3 m/s waiting schedule and 120 m approach. Twelve of fifteen lags qualify at every successful issue time on all 72 cells. Under isolation with preserved local marginals, the union of classical entries requires flight eligibility, and their intersection requires two starts. Hence the sum is at most $g+0.01$. The use of a shared challenge schedule does not require live communication.}
+\newpage
+\heading{资源、下界与配对复算}{Resource trade-offs and paired replay}
+下表均采用同一正速度等待策略。$U$ 是双接受概率上界，$H$ 是诚实通过率，$L_Q$ 是两域最小准入率的总体下界。末列为每域 200,000 次诚实仿真所得较低样本率。
+\en{All rows use the same waiting policy. The columns show the dual-acceptance ceiling, honest pass rate, lower bound on the smaller population entry rate, guaranteed separation and smaller sample entry rate. The sample estimates use 200,000 assigned missions per destination.}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+规则 / Rule & $n$ & $h$ & $U$ (\%) & $H$ (\%) & $L_Q$ (\%) & Gap (pp) & Sample (\%)\\
+\midrule
+IID & 64 & 0 & 0.76985 & 93.7975 & 64.4370 & 23.9370 & 64.3650\\
+Paired & 30 & 0 & 0.86481 & 97.0431 & 66.6666 & 26.1666 & 66.6335\\
+Paired & 31 & 0 & 0.73816 & 96.9461 & 66.6000 & 26.1000 & 66.5575\\
+Paired & 32 & 0 & 0.63006 & 96.8491 & 66.5334 & 26.0334 & 66.4960\\
+\midrule
+IID & 65 & 1 & 0.97931 & 99.8005 & 68.5610 & 28.0610 & 68.4865\\
+Paired & 32 & 1 & 0.86481 & 99.9514 & 68.6646 & 28.1646 & 68.5935\\
+IID & 69 & 1 & 0.72247 & 99.7756 & 68.5438 & 28.0438 & 68.4670\\
+\color{sea}\textbf{Paired} & \textbf{33} & \textbf{1} & 0.73816 & 99.9483 & \textbf{68.6624} & \textbf{28.1624} & 68.5925\\
+Paired & 35 & 2 & 0.73816 & 99.9994 & 68.6975 & 28.1975 & 68.6245\\
+\bottomrule
+\end{tabular}
+\end{center}
+\block{如何归因 \quad / \quad Attribution}
+同样容忍一次擦除并满足原 64 位上界，两种证书分别要求 69 位和 33 位，资源减少 52.17\%，准入下界增加 0.1186 个百分点。主要收益是节约资源。若保留原状态门及恒速等待策略，33 位配置的下界为 32.9008\%，原 64 位为 30.8761\%。
+\en{For the same one-erasure allowance and reference cap, the paired certificate reduces length from 69 to 33 and adds 0.1186 percentage points of entry probability. At fixed length and honest noise the challenge correlation alone leaves the honest pass probability unchanged. The service and flight model caps entry at 68.6980\% even with perfect verification.}
+
+\block{证据边界与复现 \quad / \quad Scope and reproduction}
+适用于两域和单次签发。多域扩展、真实装载损耗、非理想制备、实际读出时延与签名链实现仍需独立验证。配对抽样复用同一组任务、随机流与通过率分位数。概率上界来自证明，仿真只复算诚实准入。
+\en{The reduction concerns two domains and one issuance. More providers, physical loading, source imperfections, measured readout latency and signed implementation need separate checks. Reuse the draft's paired draws to compare honest entry. The proof supplies the security certificate.}
+{\small\ttfamily python3 check\_paced\_approach.py \quad / \quad python3 check\_complementary.py\par}
+\block{理论来源 \quad / \quad Prior work}
+\footnotesize
+[1] A. Molina, T. Vidick and J. Watrous. \emph{Optimal counterfeiting attacks and generalizations for Wiesner's quantum money}. \href{https://arxiv.org/abs/1202.4010}{arXiv:1202.4010}, conditional overlap bound and repetition.\par
+[2] A. Behera, O. Sattath and U. Shinar. \emph{Noise-Tolerant Quantum Tokens for MAC}. \href{https://arxiv.org/abs/2105.05016}{arXiv:2105.05016}, Algorithm 4. The complementary basis choice has a one-bit CTMAC precedent.
+\end{document}
