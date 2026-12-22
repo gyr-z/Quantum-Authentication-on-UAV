@@ -2,7 +2,9 @@
 
 **截止时间约束下的无人机排他性走廊准入：量子授权与可恢复性感知航电系统**
 
-[Paper / 论文](manuscript/Draf.tex) · [Reproduction / 复现](quantum_avionics/reproduce/) · [Experiments / 实验](quantum_avionics/) · [MATLAB / 一维仿真](matlab/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25489640.svg)](https://doi.org/10.5281/zenodo.25489640)
+
+[Preprint (Zenodo DOI) / 预印本](https://doi.org/10.5281/zenodo.25489640) · [Paper / 论文](manuscript/Draf.tex) · [Reproduction / 复现](quantum_avionics/reproduce/) · [Experiments / 实验](quantum_avionics/) · [MATLAB / 一维仿真](matlab/)
 
 How long can an aircraft wait for two providers to agree before it must brake? This study connects ground-based quantum authorization to a classical flight controller. It distinguishes duplicate provider starts from physical corridor entry.
 
@@ -12,8 +14,9 @@ How long can an aircraft wait for two providers to agree before it must brake? T
 
 | Scenario / 场景 | Result / 结果 |
 | --- | --- |
-| Providers isolated through the last useful start, 1% duplicate budget / 在最后有效启动时刻前持续断联，双启动预算为 1% | Lower of two entry rates, classical ceiling 19.81%, quantum lower bound 30.88% / 两域准入率取较低值，经典上界 19.81%，量子下界 30.88% |
-| Signed release after 1 s of propagation, 120 m approach / 签名释放传播 1 秒，初距 120 米 | Simulated quantum gain over randomized priority of 0.2645 percentage points / 量子方案相对随机优先方案的模拟增益为 0.2645 个百分点 |
+| Providers isolated through the last useful start, 1% duplicate budget (120 m binary reference) / 在最后有效启动时刻前持续断联，双启动预算为 1%（120 米基准） | Lower of two entry rates: classical ceiling 19.81%, 33-qubit complementary token lower bound 32.90% (64-qubit reference 30.88%) / 两域准入率取较低值：经典上界 19.81%，33 比特互补票据下界 32.90%（64 比特基准 30.88%） |
+| Signed release after 1 s of propagation, 120 m approach / 签名释放传播 1 秒，初距 120 米 | Simulated gain over randomized priority: 2.3285 percentage points for the 33-qubit token (0.2645 percentage points for the 64-qubit reference) / 相对随机优先方案的模拟增益：33 比特票据 2.3285 个百分点（64 比特基准 0.2645 个百分点） |
+| 3 m/s coasting wait under isolation, 1% duplicate budget (Section S12) / 断联下 3 m/s 滑行等待，双启动预算为 1%（补充材料 S12） | Classical ceiling 40.50%, 33-qubit lower bound 68.66% (64-qubit reference 64.44%) / 经典上界 40.50%，33 比特下界 68.66%（64 比特基准 64.44%） |
 | Nominal flight grid / 名义飞行网格 | State-driven gate 417 vs. best fixed gate 216 admissions with zero unauthorized reaches in 1,152 cases / 1,152 组工况下，两者均无未授权触界，状态门准入 417 次，最佳固定门 216 次 |
 
 The bounds assume identical approaches, a fixed waiting policy and the paper’s transport model. Evidence includes mathematical proofs, simulation and signed software tests. Flight trials and physical quantum memories remain untested.
@@ -33,3 +36,20 @@ make -C quantum_avionics test PYTHON=python
 
 For the manuscript, use [the build instructions](manuscript/). For the separate command governor experiment, run `run_geofence_1d` in MATLAB.<br>
 论文编译方法见[正文目录](manuscript/)。独立指令调节器实验可在 MATLAB 中执行 `run_geofence_1d`。
+
+## Citation / 引用
+
+Preprint DOI: [https://doi.org/10.5281/zenodo.25489640](https://doi.org/10.5281/zenodo.25489640) ([Zenodo record](https://zenodo.org/records/25489640))
+
+> Xie, S., Guo, Y., You, Y., & Zhang, Y. (2026). Deadline-Constrained Exclusive Corridor Admission for UAVs: Quantum Authorization and Recoverability-Aware Avionics. Zenodo. https://doi.org/10.5281/zenodo.25489640
+
+```bibtex
+@misc{xie2026deadline,
+  author       = {Xie, Sicheng and Guo, Yuanrui and You, Yiming and Zhang, Yuqi},
+  title        = {Deadline-Constrained Exclusive Corridor Admission for UAVs: Quantum Authorization and Recoverability-Aware Avionics},
+  year         = {2026},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25489640},
+  url          = {https://doi.org/10.5281/zenodo.25489640}
+}
+```
