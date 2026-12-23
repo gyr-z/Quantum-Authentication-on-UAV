@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# This script reproduces the Section S12 paced/coasting approach analysis.
+# Authors: Sicheng Xie, Yuanrui Guo, Yiming You, Yuqi Zhang
+# Date: 2026-12
+# Copyright (c) 2026 Sicheng Xie, Yuanrui Guo, Yiming You, and Yuqi Zhang.
+# See LICENSE file in the project root for license information.
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+PYTHON_BIN="${PYTHON:-python3}"
+
+if ! command -v "${PYTHON_BIN}" >/dev/null 2>&1; then
+  PYTHON_BIN="python"
+fi
+
+cd "${REPO_ROOT}/quantum_avionics/reproduce"
+"${PYTHON_BIN}" -B check_paced_approach.py
