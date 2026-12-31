@@ -1,0 +1,251 @@
+\RequirePackage{fix-cm}
+\documentclass[border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{helvet}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shadings}
+\begin{document}
+\begin{tikzpicture}[x=1cm, y=1cm, font=\sffamily, >=Stealth, every node/.style={inner sep=0pt, outer sep=0pt}]
+
+\definecolor{ink}{RGB}{24,24,24}
+\definecolor{sub}{RGB}{74,80,88}
+\definecolor{mute}{RGB}{138,146,156}
+\definecolor{rulecol}{RGB}{192,198,206}
+\definecolor{negCol}{RGB}{196,82,54}
+\definecolor{posCol}{RGB}{0,124,106}
+\definecolor{posDeep}{RGB}{0,82,74}
+
+\useasboundingbox (-0.05,-0.04) rectangle (14.95,5.58);
+
+% Top spanning headers separating finite signed release vs isolation limit
+\draw[ink!75, line width=0.65pt] (1.28,4.82) -- (12.62,4.82);
+\node[anchor=south, font=\sffamily\fontsize{7.8}{9.0}\bfseries\selectfont, text=ink] at (6.95,4.90) {Finite signed release delay $\Delta_c$ (s)};
+\draw[posCol!85, line width=0.65pt] (13.00,4.82) -- (14.62,4.82);
+\node[anchor=south, font=\sffamily\fontsize{7.8}{9.0}\bfseries\selectfont, text=posCol] at (13.81,4.90) {No release};
+
+% Directional advantage subtitle
+\node[anchor=west, font=\sffamily\fontsize{7.2}{8.2}\selectfont, text=negCol] at (1.28,5.34) {$\leftarrow$ Negative (pp): classical priority higher};
+\node[anchor=east, font=\sffamily\fontsize{7.2}{8.2}\selectfont, text=posCol] at (14.62,5.34) {Positive (pp): quantum token higher $\rightarrow$};
+
+% Column headers
+\node[anchor=center, font=\sffamily\fontsize{7.8}{8.8}\bfseries\selectfont, text=ink] at (2.09,4.56) {0};
+\node[anchor=center, font=\sffamily\fontsize{7.8}{8.8}\bfseries\selectfont, text=ink] at (3.71,4.56) {1};
+\node[anchor=center, font=\sffamily\fontsize{7.8}{8.8}\bfseries\selectfont, text=ink] at (5.33,4.56) {2};
+\node[anchor=center, font=\sffamily\fontsize{7.8}{8.8}\bfseries\selectfont, text=ink] at (6.95,4.56) {3};
+\node[anchor=center, font=\sffamily\fontsize{7.8}{8.8}\bfseries\selectfont, text=ink] at (8.57,4.56) {3.2};
+\node[anchor=center, font=\sffamily\fontsize{7.8}{8.8}\bfseries\selectfont, text=ink] at (10.19,4.56) {3.5};
+\node[anchor=center, font=\sffamily\fontsize{7.8}{8.8}\bfseries\selectfont, text=ink] at (11.81,4.56) {5};
+\node[anchor=center, font=\sffamily\fontsize{7.8}{8.8}\bfseries\selectfont, text=posCol] at (13.81,4.56) {$\infty$};
+
+% Y-axis label and row headers
+\node[anchor=center, rotate=90, font=\sffamily\fontsize{7.8}{8.8}\bfseries\selectfont, text=ink] at (0.28,2.75) {Delayed proofs $p$ (\%)};
+\node[anchor=east, font=\sffamily\fontsize{7.6}{8.6}\selectfont, text=ink] at (1.10,3.99) {0};
+\node[anchor=east, font=\sffamily\fontsize{7.6}{8.6}\selectfont, text=ink] at (1.10,3.37) {5};
+\node[anchor=east, font=\sffamily\fontsize{7.6}{8.6}\selectfont, text=ink] at (1.10,2.75) {10};
+\node[anchor=east, font=\sffamily\fontsize{7.6}{8.6}\selectfont, text=ink] at (1.10,2.13) {25};
+\node[anchor=east, font=\sffamily\fontsize{7.6}{8.6}\selectfont, text=ink] at (1.10,1.51) {50};
+
+% Heatmap cells with WCAG luminance-adaptive text color (uniform font weight across finite grid)
+\definecolor{c00}{RGB}{222,159,144}
+\fill[c00] (1.28,3.68) rectangle (2.90,4.30);
+\draw[white, line width=0.95pt] (1.28,3.68) rectangle (2.90,4.30);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (2.09,3.99) {$-$0.61};
+\definecolor{c01}{RGB}{222,159,144}
+\fill[c01] (2.90,3.68) rectangle (4.52,4.30);
+\draw[white, line width=0.95pt] (2.90,3.68) rectangle (4.52,4.30);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (3.71,3.99) {$-$0.61};
+\definecolor{c02}{RGB}{222,159,144}
+\fill[c02] (4.52,3.68) rectangle (6.14,4.30);
+\draw[white, line width=0.95pt] (4.52,3.68) rectangle (6.14,4.30);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (5.33,3.99) {$-$0.61};
+\definecolor{c03}{RGB}{222,159,144}
+\fill[c03] (6.14,3.68) rectangle (7.76,4.30);
+\draw[white, line width=0.95pt] (6.14,3.68) rectangle (7.76,4.30);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (6.95,3.99) {$-$0.61};
+\definecolor{c04}{RGB}{228,177,165}
+\fill[c04] (7.76,3.68) rectangle (9.38,4.30);
+\draw[white, line width=0.95pt] (7.76,3.68) rectangle (9.38,4.30);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (8.57,3.99) {$-$0.43};
+\definecolor{c05}{RGB}{207,230,227}
+\fill[c05] (9.38,3.68) rectangle (11.00,4.30);
+\draw[white, line width=0.95pt] (9.38,3.68) rectangle (11.00,4.30);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (10.19,3.99) {$+$1.18};
+\definecolor{c06}{RGB}{168,210,204}
+\fill[c06] (11.00,3.68) rectangle (12.62,4.30);
+\draw[white, line width=0.95pt] (11.00,3.68) rectangle (12.62,4.30);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (11.81,3.99) {$+$3.15};
+\definecolor{c07}{RGB}{0,82,74}
+\fill[c07] (13.00,3.68) rectangle (14.62,4.30);
+\draw[white, line width=0.95pt] (13.00,3.68) rectangle (14.62,4.30);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\bfseries\selectfont, text=white] at (13.81,3.99) {$+$42.33};
+\definecolor{c10}{RGB}{222,159,144}
+\fill[c10] (1.28,3.06) rectangle (2.90,3.68);
+\draw[white, line width=0.95pt] (1.28,3.06) rectangle (2.90,3.68);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (2.09,3.37) {$-$0.61};
+\definecolor{c11}{RGB}{225,168,154}
+\fill[c11] (2.90,3.06) rectangle (4.52,3.68);
+\draw[white, line width=0.95pt] (2.90,3.06) rectangle (4.52,3.68);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (3.71,3.37) {$-$0.52};
+\definecolor{c12}{RGB}{229,178,166}
+\fill[c12] (4.52,3.06) rectangle (6.14,3.68);
+\draw[white, line width=0.95pt] (4.52,3.06) rectangle (6.14,3.68);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (5.33,3.37) {$-$0.42};
+\definecolor{c13}{RGB}{233,191,181}
+\fill[c13] (6.14,3.06) rectangle (7.76,3.68);
+\draw[white, line width=0.95pt] (6.14,3.06) rectangle (7.76,3.68);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (6.95,3.37) {$-$0.31};
+\definecolor{c14}{RGB}{246,229,225}
+\fill[c14] (7.76,3.06) rectangle (9.38,3.68);
+\draw[white, line width=0.95pt] (7.76,3.06) rectangle (9.38,3.68);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (8.57,3.37) {$-$0.07};
+\definecolor{c15}{RGB}{197,225,221}
+\fill[c15] (9.38,3.06) rectangle (11.00,3.68);
+\draw[white, line width=0.95pt] (9.38,3.06) rectangle (11.00,3.68);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (10.19,3.37) {$+$1.63};
+\definecolor{c16}{RGB}{158,205,198}
+\fill[c16] (11.00,3.06) rectangle (12.62,3.68);
+\draw[white, line width=0.95pt] (11.00,3.06) rectangle (12.62,3.68);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (11.81,3.37) {$+$3.80};
+\definecolor{c17}{RGB}{0,82,74}
+\fill[c17] (13.00,3.06) rectangle (14.62,3.68);
+\draw[white, line width=0.95pt] (13.00,3.06) rectangle (14.62,3.68);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\bfseries\selectfont, text=white] at (13.81,3.37) {$+$42.33};
+\definecolor{c20}{RGB}{222,159,144}
+\fill[c20] (1.28,2.44) rectangle (2.90,3.06);
+\draw[white, line width=0.95pt] (1.28,2.44) rectangle (2.90,3.06);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (2.09,2.75) {$-$0.61};
+\definecolor{c21}{RGB}{228,177,165}
+\fill[c21] (2.90,2.44) rectangle (4.52,3.06);
+\draw[white, line width=0.95pt] (2.90,2.44) rectangle (4.52,3.06);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (3.71,2.75) {$-$0.43};
+\definecolor{c22}{RGB}{237,202,193}
+\fill[c22] (4.52,2.44) rectangle (6.14,3.06);
+\draw[white, line width=0.95pt] (4.52,2.44) rectangle (6.14,3.06);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (5.33,2.75) {$-$0.23};
+\definecolor{c23}{RGB}{252,247,246}
+\fill[c23] (6.14,2.44) rectangle (7.76,3.06);
+\draw[white, line width=0.95pt] (6.14,2.44) rectangle (7.76,3.06);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (6.95,2.75) {$-$0.01};
+\definecolor{c24}{RGB}{235,245,243}
+\fill[c24] (7.76,2.44) rectangle (9.38,3.06);
+\draw[white, line width=0.95pt] (7.76,2.44) rectangle (9.38,3.06);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (8.57,2.75) {$+$0.28};
+\definecolor{c25}{RGB}{187,220,216}
+\fill[c25] (9.38,2.44) rectangle (11.00,3.06);
+\draw[white, line width=0.95pt] (9.38,2.44) rectangle (11.00,3.06);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (10.19,2.75) {$+$2.07};
+\definecolor{c26}{RGB}{148,200,193}
+\fill[c26] (11.00,2.44) rectangle (12.62,3.06);
+\draw[white, line width=0.95pt] (11.00,2.44) rectangle (12.62,3.06);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (11.81,2.75) {$+$4.45};
+\definecolor{c27}{RGB}{0,82,74}
+\fill[c27] (13.00,2.44) rectangle (14.62,3.06);
+\draw[white, line width=0.95pt] (13.00,2.44) rectangle (14.62,3.06);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\bfseries\selectfont, text=white] at (13.81,2.75) {$+$42.33};
+\definecolor{c30}{RGB}{222,159,144}
+\fill[c30] (1.28,1.82) rectangle (2.90,2.44);
+\draw[white, line width=0.95pt] (1.28,1.82) rectangle (2.90,2.44);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (2.09,2.13) {$-$0.61};
+\definecolor{c31}{RGB}{240,212,205}
+\fill[c31] (2.90,1.82) rectangle (4.52,2.44);
+\draw[white, line width=0.95pt] (2.90,1.82) rectangle (4.52,2.44);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (3.71,2.13) {$-$0.16};
+\definecolor{c32}{RGB}{233,243,242}
+\fill[c32] (4.52,1.82) rectangle (6.14,2.44);
+\draw[white, line width=0.95pt] (4.52,1.82) rectangle (6.14,2.44);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (5.33,2.13) {$+$0.33};
+\definecolor{c33}{RGB}{214,234,231}
+\fill[c33] (6.14,1.82) rectangle (7.76,2.44);
+\draw[white, line width=0.95pt] (6.14,1.82) rectangle (7.76,2.44);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (6.95,2.13) {$+$0.90};
+\definecolor{c34}{RGB}{203,228,225}
+\fill[c34] (7.76,1.82) rectangle (9.38,2.44);
+\draw[white, line width=0.95pt] (7.76,1.82) rectangle (9.38,2.44);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (8.57,2.13) {$+$1.33};
+\definecolor{c35}{RGB}{164,208,202}
+\fill[c35] (9.38,1.82) rectangle (11.00,2.44);
+\draw[white, line width=0.95pt] (9.38,1.82) rectangle (11.00,2.44);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (10.19,2.13) {$+$3.41};
+\definecolor{c36}{RGB}{122,187,177}
+\fill[c36] (11.00,1.82) rectangle (12.62,2.44);
+\draw[white, line width=0.95pt] (11.00,1.82) rectangle (12.62,2.44);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (11.81,2.13) {$+$6.41};
+\definecolor{c37}{RGB}{0,82,74}
+\fill[c37] (13.00,1.82) rectangle (14.62,2.44);
+\draw[white, line width=0.95pt] (13.00,1.82) rectangle (14.62,2.44);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\bfseries\selectfont, text=white] at (13.81,2.13) {$+$42.32};
+\definecolor{c40}{RGB}{222,159,144}
+\fill[c40] (1.28,1.20) rectangle (2.90,1.82);
+\draw[white, line width=0.95pt] (1.28,1.20) rectangle (2.90,1.82);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (2.09,1.51) {$-$0.61};
+\definecolor{c41}{RGB}{235,245,243}
+\fill[c41] (2.90,1.20) rectangle (4.52,1.82);
+\draw[white, line width=0.95pt] (2.90,1.20) rectangle (4.52,1.82);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (3.71,1.51) {$+$0.28};
+\definecolor{c42}{RGB}{205,229,226}
+\fill[c42] (4.52,1.20) rectangle (6.14,1.82);
+\draw[white, line width=0.95pt] (4.52,1.20) rectangle (6.14,1.82);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (5.33,1.51) {$+$1.27};
+\definecolor{c43}{RGB}{181,217,212}
+\fill[c43] (6.14,1.20) rectangle (7.76,1.82);
+\draw[white, line width=0.95pt] (6.14,1.20) rectangle (7.76,1.82);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (6.95,1.51) {$+$2.41};
+\definecolor{c44}{RGB}{169,211,205}
+\fill[c44] (7.76,1.20) rectangle (9.38,1.82);
+\draw[white, line width=0.95pt] (7.76,1.20) rectangle (9.38,1.82);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (8.57,1.51) {$+$3.09};
+\definecolor{c45}{RGB}{132,192,183}
+\fill[c45] (9.38,1.20) rectangle (11.00,1.82);
+\draw[white, line width=0.95pt] (9.38,1.20) rectangle (11.00,1.82);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (10.19,1.51) {$+$5.65};
+\definecolor{c46}{RGB}{85,168,156}
+\fill[c46] (11.00,1.20) rectangle (12.62,1.82);
+\draw[white, line width=0.95pt] (11.00,1.20) rectangle (12.62,1.82);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (11.81,1.51) {$+$9.66};
+\definecolor{c47}{RGB}{0,82,74}
+\fill[c47] (13.00,1.20) rectangle (14.62,1.82);
+\draw[white, line width=0.95pt] (13.00,1.20) rectangle (14.62,1.82);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\bfseries\selectfont, text=white] at (13.81,1.51) {$+$42.32};
+
+% Crisp framing around finite block and separated isolation column
+\draw[rulecol, line width=0.55pt] (1.28,1.20) rectangle (12.62,4.30);
+\draw[posCol!65, line width=0.60pt] (13.00,1.20) rectangle (14.62,4.30);
+\draw[mute, line width=0.65pt, dash pattern=on 2.6pt off 2.0pt] (12.81,1.12) -- (12.81,4.72);
+
+% Zero-crossing sign boundary staircase
+\draw[ink, line width=1.45pt, line join=miter] (9.38,4.30) -- (9.38,3.06) -- (7.76,3.06) -- (7.76,2.44) -- (4.52,2.44) -- (4.52,1.82) -- (2.90,1.82) -- (2.90,1.20);
+
+% Bottom continuous diverging colorbar with extend='max' saturation cap (matching V2 Fig. 5 scaling)
+\draw[ink, line width=1.40pt] (1.28,0.84) -- (1.72,0.84);
+\node[anchor=west, font=\sffamily\fontsize{6.7}{7.7}\selectfont, text=sub] at (1.82,0.84) {Sign-change boundary (0 pp)};
+\node[anchor=east, font=\sffamily\fontsize{6.6}{7.6}\itshape\selectfont, text=sub] at (14.62,0.84) {Color intensity: $\min(1, |g|/s)^{0.6}$ ($s=0.62$ neg., $22$ pos., matching Fig.~5)};
+\node[anchor=west, font=\sffamily\fontsize{7.1}{8.1}\bfseries\selectfont, text=ink] at (1.28,0.47) {Entry difference (pp)};
+\shade[left color=negCol!56!white, right color=white] (4.55,0.36) rectangle (6.75,0.58);
+\shade[left color=white, right color=posCol!82!white] (6.75,0.36) rectangle (12.44,0.58);
+\shade[left color=posCol!82!white, right color=posDeep] (12.44,0.36) rectangle (14.34,0.58);
+\fill[posDeep] (14.34,0.36) -- (14.62,0.47) -- (14.34,0.58) -- cycle;
+\draw[ink!65, line width=0.50pt] (4.55,0.36) -- (14.34,0.36) -- (14.62,0.47) -- (14.34,0.58) -- (4.55,0.58) -- cycle;
+\draw[ink, line width=0.75pt] (6.75,0.32) -- (6.75,0.62);
+\draw[ink!70, line width=0.45pt] (4.55,0.36) -- (4.55,0.30);
+\node[anchor=north, font=\sffamily\fontsize{6.6}{7.6}\selectfont, text=sub] at (4.55,0.26) {$-$0.62};
+\draw[ink!70, line width=0.45pt] (5.33,0.36) -- (5.33,0.30);
+\node[anchor=north, font=\sffamily\fontsize{6.6}{7.6}\selectfont, text=sub] at (5.33,0.26) {$-$0.3};
+\draw[ink!70, line width=0.45pt] (6.75,0.36) -- (6.75,0.30);
+\node[anchor=north, font=\sffamily\fontsize{6.6}{7.6}\selectfont, text=sub] at (6.75,0.26) {0};
+\draw[ink!70, line width=0.45pt] (7.94,0.36) -- (7.94,0.30);
+\node[anchor=north, font=\sffamily\fontsize{6.6}{7.6}\selectfont, text=sub] at (7.94,0.26) {$+$1};
+\draw[ink!70, line width=0.45pt] (9.05,0.36) -- (9.05,0.30);
+\node[anchor=north, font=\sffamily\fontsize{6.6}{7.6}\selectfont, text=sub] at (9.05,0.26) {$+$3};
+\draw[ink!70, line width=0.45pt] (10.23,0.36) -- (10.23,0.30);
+\node[anchor=north, font=\sffamily\fontsize{6.6}{7.6}\selectfont, text=sub] at (10.23,0.26) {$+$6};
+\draw[ink!70, line width=0.45pt] (11.48,0.36) -- (11.48,0.30);
+\node[anchor=north, font=\sffamily\fontsize{6.6}{7.6}\selectfont, text=sub] at (11.48,0.26) {$+$10};
+\draw[ink!70, line width=0.45pt] (12.78,0.36) -- (12.78,0.30);
+\node[anchor=north, font=\sffamily\fontsize{6.6}{7.6}\selectfont, text=sub] at (12.78,0.26) {$+$15};
+\draw[ink!70, line width=0.45pt] (14.34,0.36) -- (14.34,0.30);
+\node[anchor=north, font=\sffamily\fontsize{6.6}{7.6}\selectfont, text=sub] at (14.34,0.26) {$\ge\!+$22};
+
+\end{tikzpicture}
+\end{document}

@@ -14,7 +14,7 @@
 \usepackage{xcolor}
 \usepackage{helvet}
 \usepackage{tikz,longtable,enumitem}
-\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,shadings}
 \usepackage[pass]{geometry}
 \usepackage[hidelinks]{hyperref}
 \urlstyle{same}
@@ -87,111 +87,218 @@ The aircraft's stopping distance determines how long providers can afford to coo
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[x=1cm, y=1cm, font=\sffamily, >=Stealth, every node/.style={inner sep=0pt, outer sep=0pt}]
 
-\definecolor{pltInk}{RGB}{26,26,26}
-\definecolor{pltSub}{RGB}{72,78,86}
-\definecolor{pltMute}{RGB}{138,146,156}
-\definecolor{pltRule}{RGB}{204,210,218}
-\definecolor{pltBlue}{RGB}{60,84,136}
-\definecolor{pltBlueTint}{RGB}{244,247,251}
-\definecolor{pltTeal}{RGB}{0,139,116}
-\definecolor{pltTealTint}{RGB}{242,249,247}
-\definecolor{pltRed}{RGB}{207,74,54}
-\definecolor{pltRedMid}{RGB}{224,116,86}
-\definecolor{pltRedDark}{RGB}{152,32,28}
-\definecolor{pltCoral}{RGB}{232,163,150}
-\definecolor{pltGray}{RGB}{184,191,200}
-\definecolor{pltSlate}{RGB}{98,108,120}
+% Nature / npj Quantum Information open-whitespace palette aligned with V2 Figs. 2--5
+\definecolor{ink}{RGB}{24,24,24}
+\definecolor{sub}{RGB}{72,78,86}
+\definecolor{mute}{RGB}{138,146,156}
+\definecolor{rulecol}{RGB}{204,210,218}
+\definecolor{navy}{RGB}{44,72,122}
+\definecolor{navyTint}{RGB}{242,246,252}
+\definecolor{teal}{RGB}{0,124,106}
+\definecolor{tealTint}{RGB}{238,248,245}
+\definecolor{brick}{RGB}{186,74,48}
 
-\useasboundingbox (-4.35,0) rectangle (18.2,7.15);
-\fill[pltBlueTint] (-4.3,1.35) rectangle (5.50,6.68);
-\draw[pltBlue, line width=1.0pt] (-4.3,6.68) -- (5.50,6.68);
-\node[anchor=west, font=\sffamily\fontsize{8.0}{9.4}\bfseries\selectfont, text=pltBlue] at (-4.24,6.92) {Ground terminal and service providers};
-\draw[draw=pltBlue,fill=white,line width=.72pt] (-4.10,1.62) rectangle (-1.15,6.36);
-\node[font=\sffamily\bfseries\fontsize{8}{9}\selectfont,text=pltInk] at (-2.625,6.07) {Ground terminal};
-\draw[pltBlue!28, line width=.45pt] (-3.95,5.84)--(-1.30,5.84);
-\node[font=\sffamily\bfseries\fontsize{8}{9}\selectfont,text=pltBlue] at (-2.625,4.91) {Preloaded QMT};
-\node[align=center,font=\sffamily\fontsize{7.4}{9.6}\selectfont,text=pltInk] at (-2.625,3.92) {Select one route\\Receive challenge\\Measure once};
-\node[align=center,font=\sffamily\fontsize{7.4}{9.6}\selectfont,text=pltSub] at (-2.625,2.48) {Return classical\\BB84 response};
-\draw[pltBlue,thick,<-] (-1.14,5.22)--(.26,5.22);
-\draw[pltBlue,thick,->] (-1.14,4.48)--(.26,4.48);
-\draw[pltSlate,thick,dashed,<-] (-1.14,2.57)--(.26,2.57);
-\draw[pltSlate,thick,dashed,->] (-1.14,1.93)--(.26,1.93);
-\foreach \yy/\word in {5.22/Challenge,4.48/Response,2.57/Challenge,1.93/Response}{
- \node[anchor=south,font=\sffamily\fontsize{6.9}{8}\selectfont,text=pltInk] at (-.44,\yy+.05) {\word};
+\useasboundingbox (-0.05,-0.02) rectangle (19.55,8.06);
+
+% =====================================================================
+%  PANEL (a): OPEN EDITORIAL 4-STAGE PROTOCOL & TRUST-BOUNDARY FLOW (V2)
+% =====================================================================
+\node[anchor=west, font=\sffamily\fontsize{8.2}{9.4}\bfseries\selectfont, text=ink]
+  at (0.00,7.84) {(a) Decoupled ground authorization and partitioned avionics enforcement};
+
+\draw[navy, line width=1.4pt] (0.04,7.34) -- (8.10,7.34);
+\node[anchor=west, font=\sffamily\fontsize{7.3}{8.4}\bfseries\selectfont, text=navy]
+  at (0.04,7.50) {Ground terminal and service providers};
+
+\draw[teal, line width=1.4pt] (10.20,7.34) -- (19.48,7.34);
+\node[anchor=west, font=\sffamily\fontsize{7.3}{8.4}\bfseries\selectfont, text=teal]
+  at (10.20,7.50) {Aircraft avionics (classical runtime assurance)};
+
+% Air-ground vertical divider
+\draw[mute, line width=0.58pt, dash pattern=on 2.5pt off 2.2pt] (9.14,3.72) -- (9.14,7.42);
+\node[anchor=center, fill=white, inner xsep=2pt, font=\sffamily\fontsize{6.5}{7.5}\selectfont, text=sub]
+  at (9.14,7.50) {Air--ground link};
+
+% IMA partition double vertical divider
+\draw[teal!70, line width=0.55pt, dash pattern=on 2.2pt off 1.8pt] (13.98,3.72) -- (13.98,6.96);
+\draw[teal!70, line width=0.55pt, dash pattern=on 2.2pt off 1.8pt] (14.06,3.72) -- (14.06,6.96);
+\node[anchor=south, fill=white, inner xsep=2.5pt, font=\sffamily\fontsize{6.2}{7.1}\bfseries\selectfont, text=teal]
+  at (14.02,7.02) {IMA partition};
+
+% Stage 1: Ground terminal (full height matching Domain A + Domain B)
+\fill[navyTint] (0.04,3.76) rectangle (2.64,6.98);
+\draw[navy!55, line width=0.65pt] (0.04,3.76) rectangle (2.64,6.98);
+\node[anchor=west, font=\sffamily\fontsize{7.3}{8.4}\bfseries\selectfont, text=ink]
+  at (0.20,6.68) {Ground terminal};
+\node[anchor=west, align=left, font=\sffamily\fontsize{6.6}{8.2}\bfseries\selectfont, text=navy]
+  at (0.20,6.08) {Preloaded QMT\\$|\psi_{\theta z}\rangle^{\otimes n}$};
+\node[anchor=west, align=left, font=\sffamily\fontsize{6.3}{8.0}\selectfont, text=ink]
+  at (0.20,5.16) {Select one route\\Receive challenge\\Measure once};
+\draw[navy!25, line width=0.40pt] (0.20,4.54) -- (2.48,4.54);
+\node[anchor=west, align=left, font=\sffamily\fontsize{6.2}{7.6}\selectfont, text=sub]
+  at (0.20,4.14) {Return classical\\BB84 response};
+
+% Stage 2: Provider Domain A & Domain B
+\fill[navyTint] (4.06,5.34) rectangle (8.10,6.98);
+\draw[navy, line width=0.88pt] (4.06,5.34) rectangle (8.10,6.98);
+\node[anchor=west, font=\sffamily\fontsize{7.4}{8.4}\bfseries\selectfont, text=navy]
+  at (4.22,6.71) {Domain A};
+\node[anchor=east, font=\sffamily\fontsize{6.3}{7.2}\itshape\selectfont, text=navy]
+  at (7.94,6.71) {selected here};
+\node[anchor=west, align=left, font=\sffamily\fontsize{6.5}{8.3}\selectfont, text=ink]
+  at (4.22,5.96) {1. Verify BB84 response ($<250$ ms)\\2. Commit local durable log \& proof\\3. Start provider session $S_A(t)$};
+
+\fill[white] (4.06,3.76) rectangle (8.10,4.64);
+\draw[navy!50, line width=0.62pt, dash pattern=on 2.8pt off 2pt] (4.06,3.76) rectangle (8.10,4.64);
+\node[anchor=west, font=\sffamily\fontsize{7.1}{8.2}\bfseries\selectfont, text=sub]
+  at (4.22,4.39) {Domain B};
+\node[anchor=east, font=\sffamily\fontsize{6.1}{7.1}\itshape\selectfont, text=mute]
+  at (7.94,4.39) {also eligible};
+\node[anchor=west, font=\sffamily\fontsize{6.4}{7.4}\selectfont, text=sub]
+  at (4.22,4.00) {Own verifier, log, and start $S_B(t)$};
+
+% Solid Challenge / Response to Domain A
+\draw[navy, line width=0.84pt, <-] (2.66,6.36) -- (4.04,6.36);
+\node[anchor=south, font=\sffamily\fontsize{6.2}{7.2}\selectfont, text=navy]
+  at (3.35,6.44) {Challenge};
+\draw[navy, line width=0.84pt, ->] (2.66,5.84) -- (4.04,5.84);
+\node[anchor=south, font=\sffamily\fontsize{6.2}{7.2}\selectfont, text=navy]
+  at (3.35,5.92) {Response};
+
+% Dashed Challenge / Response to Domain B
+\draw[mute, line width=0.70pt, dash pattern=on 2.4pt off 2pt, <-] (2.66,4.42) -- (4.04,4.42);
+\node[anchor=south, font=\sffamily\fontsize{6.0}{7.0}\itshape\selectfont, text=sub]
+  at (3.35,4.50) {Challenge};
+\draw[mute, line width=0.70pt, dash pattern=on 2.4pt off 2pt, ->] (2.66,3.96) -- (4.04,3.96);
+\node[anchor=south, font=\sffamily\fontsize{6.0}{7.0}\itshape\selectfont, text=sub]
+  at (3.35,4.04) {Response};
+
+% Async spending notices A <-> B
+\draw[sub, line width=0.68pt, dash pattern=on 2pt off 1.6pt, <->] (4.56,4.66) -- (4.56,5.32);
+\node[anchor=west, font=\sffamily\fontsize{6.2}{7.2}\selectfont, text=sub]
+  at (4.74,4.99) {Asynchronous spending notices ($\Delta$)};
+
+% Crossing arrow: Domain A -> AAG
+\draw[ink, line width=0.95pt, ->] (8.10,6.16) -- (10.18,6.16);
+\node[anchor=south, align=center, fill=white, inner xsep=2pt,
+      font=\sffamily\fontsize{6.4}{7.4}\selectfont, text=ink]
+  at (9.14,6.28) {Signed proof\\delay $L$};
+\node[anchor=north, align=center, fill=white, inner xsep=2pt,
+      font=\sffamily\fontsize{6.0}{7.0}\itshape\selectfont, text=sub]
+  at (9.14,6.04) {classical only\\(no onboard HW)};
+
+% Stage 3: AAG
+\fill[white] (10.20,4.92) rectangle (13.30,6.98);
+\draw[sub, line width=0.75pt] (10.20,4.92) rectangle (13.30,6.98);
+\node[anchor=west, font=\sffamily\fontsize{7.3}{8.4}\bfseries\selectfont, text=ink]
+  at (10.36,6.71) {Gateway (AAG)};
+\node[anchor=west, align=left, font=\sffamily\fontsize{6.5}{8.2}\selectfont, text=ink]
+  at (10.36,5.94) {Verify pushed proof\\Bind mission \& $e_F$\\Issue corridor permit};
+\node[anchor=west, font=\sffamily\fontsize{6.0}{7.0}\itshape\selectfont, text=mute]
+  at (10.36,5.14) {Lower-priority work};
+
+% Crossing arrow: AAG -> FCC
+\draw[ink, line width=0.92pt, ->] (13.30,6.16) -- (14.72,6.16);
+\node[anchor=south, align=center, fill=white, inner xsep=2pt,
+      font=\sffamily\fontsize{6.3}{7.3}\selectfont, text=ink]
+  at (14.02,6.26) {Permit\\bus};
+
+% Stage 4: Protected FCC
+\fill[tealTint] (14.74,4.92) rectangle (19.48,6.98);
+\draw[teal, line width=0.98pt] (14.74,4.92) rectangle (19.48,6.98);
+\node[anchor=west, font=\sffamily\fontsize{7.3}{8.4}\bfseries\selectfont, text=teal]
+  at (14.92,6.71) {Protected FCC (RTA \& interlock)};
+\node[anchor=west, align=left, font=\sffamily\fontsize{6.4}{8.2}\selectfont, text=ink]
+  at (14.92,5.88) {1. Check stopping margin $R$ (50 ms)\\2. Own durable revoke / restore epoch $e_F$\\3. Check $e_F^{\mathrm{permit}}\!=\!e_F$ and $I_x^{\mathrm{dir}}\!\subseteq\!G$};
+\node[anchor=west, font=\sffamily\fontsize{6.2}{7.2}\itshape\selectfont, text=brick]
+  at (14.92,5.14) {Retains independent braking authority};
+
+% Timing summary strip under Panel (a)
+\node[anchor=west, font=\sffamily\fontsize{6.2}{7.2}\selectfont, text=sub]
+  at (0.04,3.46) {Provider timing: $2$ ms clock bound \textbullet{} $250$ ms evidence window \textbullet{} $500$ ms observation};
+\node[anchor=west, font=\sffamily\fontsize{6.2}{7.2}\selectfont, text=sub]
+  at (10.20,3.46) {Aircraft timing: $50$ ms checks \textbullet{} $150$ ms modeled brake response};
+
+% =====================================================================
+%  PANEL (b): ANALYTICAL 1D APPROACH GEOMETRY & RECOVERY INVARIANT
+% =====================================================================
+\draw[rulecol, line width=0.50pt] (0.04,3.18) -- (19.48,3.18);
+\node[anchor=west, font=\sffamily\fontsize{8.2}{9.4}\bfseries\selectfont, text=ink]
+  at (0.00,2.90) {(b) Physical approach geometry, stopping clearance, and entry envelope};
+
+% Horizontal spatial axis x
+\draw[ink, line width=0.80pt, ->] (0.45,1.44) -- (19.16,1.44);
+\node[anchor=west, font=\sffamily\fontsize{7.0}{8.0}\itshape\selectfont, text=ink] at (19.24,1.44) {$x$};
+
+% Authorized entry region G
+\fill[tealTint] (15.26,0.90) rectangle (17.66,2.44);
+\draw[teal!55, line width=0.55pt, dash pattern=on 2pt off 1.8pt] (15.26,0.90) -- (15.26,2.44);
+\draw[teal!55, line width=0.55pt, dash pattern=on 2pt off 1.8pt] (17.66,0.90) -- (17.66,2.44);
+\node[anchor=south, font=\sffamily\fontsize{6.4}{7.4}\bfseries\selectfont, text=teal]
+  at (16.46,2.48) {Entry region $G = [x_e - W_G,\, x_e + W_G]$};
+
+% Corridor entrance boundary x_e = 0
+\draw[brick, line width=1.18pt, dash pattern=on 3.5pt off 1.8pt] (16.46,0.86) -- (16.46,2.44);
+\foreach \yy in {0.96,1.16,1.76,1.96,2.16,2.36}{
+  \draw[brick!55, line width=0.45pt] (16.46,\yy) -- (16.32,\yy-0.11);
 }
+\node[anchor=north, font=\sffamily\fontsize{6.4}{7.4}\bfseries\selectfont, text=brick]
+  at (16.46,0.76) {$x_e = 0$ (corridor boundary)};
 
-\fill[pltTealTint] (7.40,1.35) rectangle (18.15,6.68);
-\draw[pltTeal, line width=1.0pt] (7.40,6.68) -- (18.15,6.68);
-\node[anchor=west, font=\sffamily\fontsize{8.0}{9.4}\bfseries\selectfont, text=pltTeal] at (7.46,6.92) {Aircraft avionics};
+% Controlled corridor label
+\node[anchor=center, align=center, font=\sffamily\fontsize{6.5}{7.7}\bfseries\selectfont, text=teal]
+  at (18.54,1.96) {Controlled\\corridor};
 
-\draw[pltMute, line width=0.55pt, dash pattern=on 2.5pt off 2.2pt] (6.45,1.35) -- (6.45,6.68);
-\node[anchor=south, font=\sffamily\fontsize{6.3}{7.4}\selectfont, text=pltSub] at (6.45,6.78) {Air--ground link};
+% Initial position x_0 = -D_0
+\fill[ink] (1.15,1.44) circle (0.065);
+\node[anchor=north, font=\sffamily\fontsize{6.4}{7.4}\selectfont, text=ink]
+  at (1.15,1.28) {$x_0 = -D_0$};
+\node[anchor=west, font=\sffamily\fontsize{6.3}{7.3}\selectfont, text=sub]
+  at (0.45,1.74) {Approach ($v \in [v^-, v^+]$)};
 
-\draw[pltMute, line width=0.55pt, dash pattern=on 2.5pt off 2.2pt] (12.36,1.35) -- (12.36,6.68);
-\node[anchor=south, font=\sffamily\fontsize{6.3}{7.4}\selectfont, text=pltSub] at (12.36,6.78) {IMA partition};
+% Last safe braking trip point x_trip
+\draw[ink, line width=0.75pt, dash pattern=on 2pt off 1.8pt] (6.35,0.90) -- (6.35,2.38);
+\fill[brick] (6.35,1.44) circle (0.065);
+\node[anchor=south, font=\sffamily\fontsize{6.4}{7.4}\bfseries\selectfont, text=ink]
+  at (6.35,2.44) {RTA trip ($R \le v^+ h_s$ at $T_{\mathrm{state}}$)};
 
-\fill[white] (0.28,3.88) rectangle (5.28,6.36);
-\draw[pltBlue, line width=0.72pt] (0.28,3.88) rectangle (5.28,6.36);
-\node[anchor=west, font=\sffamily\fontsize{7.9}{9.2}\bfseries\selectfont, text=pltInk] at (0.48,6.07) {Domain A};
-\node[anchor=east, font=\sffamily\fontsize{7.0}{8.2}\itshape\selectfont, text=pltBlue] at (5.08,6.07) {selected here};
-\draw[pltBlue!28, line width=0.45pt] (0.46,5.84) -- (5.10,5.84);
-\node[anchor=west, font=\sffamily\fontsize{7.4}{8.8}\selectfont, text=pltInk] at (0.48,5.42) {BB84 response verification};
-\node[anchor=west, font=\sffamily\fontsize{7.4}{8.8}\selectfont, text=pltInk] at (0.48,4.88) {Local log and accepting proof};
-\node[anchor=west, font=\sffamily\fontsize{7.4}{8.8}\selectfont, text=pltInk] at (0.48,4.34) {Provider session start};
+% Upper authorized entry path
+\draw[teal, line width=1.10pt, ->] (1.21,1.52) -- (18.28,1.52);
+\node[anchor=south, fill=white, inner xsep=3pt, font=\sffamily\fontsize{6.3}{7.3}\bfseries\selectfont, text=teal]
+  at (10.85,1.64) {Valid permit before $T_{\mathrm{state}}$ and $I_x^{\mathrm{dir}} \subseteq G \implies$ entry};
 
-\draw[pltSub, line width=0.68pt, <->] (0.92,3.10) -- (0.92,3.85);
-\node[anchor=west, font=\sffamily\fontsize{6.8}{8.0}\selectfont, text=pltSub] at (1.13,3.47) {Asynchronous spending notices};
+% Lower safe braking path
+\draw[brick, line width=1.05pt, ->]
+  (6.35,1.40) .. controls (7.45,1.36) and (8.45,1.06) .. (13.00,1.06);
+\draw[brick, line width=1.20pt] (13.05,0.92) -- (13.05,1.20);
+\node[anchor=north, font=\sffamily\fontsize{6.2}{7.2}\bfseries\selectfont, text=brick]
+  at (9.65,0.94) {No permit / revoked ($e_F\!\leftarrow\!e_F\!+\!1$): brake ($a^-$ / envelope)};
+\node[anchor=south, font=\sffamily\fontsize{6.3}{7.2}\selectfont, text=brick]
+  at (13.05,1.22) {$x_{\mathrm{stop}}$};
 
-\fill[white] (0.28,1.62) rectangle (5.28,3.06);
-\draw[pltBlue!70, line width=0.65pt] (0.28,1.62) rectangle (5.28,3.06);
-\node[anchor=west, font=\sffamily\fontsize{7.8}{9.2}\bfseries\selectfont, text=pltInk] at (0.48,2.78) {Domain B};
-\node[anchor=east, font=\sffamily\fontsize{7.0}{8.2}\itshape\selectfont, text=pltSub] at (5.08,2.78) {also eligible};
-\draw[pltBlue!22, line width=0.45pt] (0.46,2.56) -- (5.10,2.56);
-\node[anchor=west, font=\sffamily\fontsize{7.4}{8.8}\selectfont, text=pltSub] at (0.48,2.10) {Own verifier, log, and start};
+% Bottom dimension brackets (Eqs. 9 & 16)
+\draw[sub, line width=0.55pt, {Stealth[length=2.4pt,width=2pt]}-{Stealth[length=2.4pt,width=2pt]}]
+  (6.39,0.34) -- (9.22,0.34);
+\node[anchor=north, font=\sffamily\fontsize{6.1}{7.0}\selectfont, text=sub]
+  at (7.80,0.24) {reaction $v^+(\tau_n^+ + \tau_f)$};
 
-\fill[white] (7.62,3.34) rectangle (11.68,6.36);
-\draw[pltTeal, line width=0.72pt] (7.62,3.34) rectangle (11.68,6.36);
-\node[anchor=west, font=\sffamily\fontsize{7.9}{9.2}\bfseries\selectfont, text=pltInk] at (7.84,6.07) {Gateway (AAG)};
-\draw[pltTeal!28, line width=0.45pt] (7.82,5.84) -- (11.48,5.84);
-\node[anchor=west, font=\sffamily\fontsize{7.4}{8.8}\selectfont, text=pltInk] at (7.84,5.42) {Verify pushed proof};
-\node[anchor=west, font=\sffamily\fontsize{7.4}{8.8}\selectfont, text=pltInk] at (7.84,4.88) {Bind mission and epoch};
-\node[anchor=west, font=\sffamily\fontsize{7.4}{8.8}\selectfont, text=pltInk] at (7.84,4.34) {Issue corridor permit};
-\node[anchor=west, font=\sffamily\fontsize{7.4}{8.8}\selectfont, text=pltSub] at (7.84,3.80) {Lower-priority work};
+\draw[sub, line width=0.55pt, {Stealth[length=2.4pt,width=2pt]}-{Stealth[length=2.4pt,width=2pt]}]
+  (9.29,0.34) -- (13.01,0.34);
+\node[anchor=north, font=\sffamily\fontsize{6.1}{7.0}\selectfont, text=sub]
+  at (11.15,0.24) {braking $(v^+)^2/(2a^-)$ or $B$};
 
-\fill[white] (13.05,3.34) rectangle (17.90,6.36);
-\draw[pltTeal, line width=1.1pt] (13.05,3.34) rectangle (17.90,6.36);
-\node[anchor=west, font=\sffamily\fontsize{7.9}{9.2}\bfseries\selectfont, text=pltTeal] at (13.27,6.07) {Protected flight control (FCC)};
-\draw[pltTeal!45, line width=0.55pt] (13.25,5.84) -- (17.70,5.84);
-\node[anchor=west, font=\sffamily\fontsize{7.4}{8.8}\selectfont, text=pltInk] at (13.27,5.42) {Check stopping margin $R$};
-\node[anchor=west, font=\sffamily\fontsize{7.4}{8.8}\selectfont, text=pltInk] at (13.27,4.88) {Own revoke / restore epoch};
-\node[anchor=west, font=\sffamily\fontsize{7.4}{8.8}\selectfont, text=pltInk] at (13.27,4.34) {Check epoch and position};
-\node[anchor=west, font=\sffamily\fontsize{7.4}{8.8}\selectfont, text=pltInk] at (13.27,3.80) {Brake or enter corridor};
+\draw[teal, line width=0.62pt, {Stealth[length=2.4pt,width=2pt]}-{Stealth[length=2.4pt,width=2pt]}]
+  (13.09,0.34) -- (16.42,0.34);
+\node[anchor=north, font=\sffamily\fontsize{6.2}{7.2}\bfseries\selectfont, text=teal]
+  at (14.75,0.24) {preserved margin $\ge m$};
 
-\draw[pltInk, line width=0.82pt, ->] (5.30,4.96) -- (7.60,4.96);
-\node[fill=white, inner xsep=2.5pt, inner ysep=1.2pt, align=center,
-      font=\sffamily\fontsize{6.8}{8.0}\selectfont, text=pltInk] at (6.45,5.42) {Signed proof\\[-0.5pt]delay $L$};
+\draw[rulecol, line width=0.40pt] (6.35,0.86) -- (6.35,0.30);
+\draw[rulecol, line width=0.40pt] (9.25,0.58) -- (9.25,0.30);
+\draw[rulecol, line width=0.40pt] (13.05,0.90) -- (13.05,0.30);
+\draw[rulecol, line width=0.40pt] (16.46,0.80) -- (16.46,0.30);
 
-\draw[pltInk, line width=0.82pt, ->] (11.70,4.96) -- (13.03,4.96);
-\node[fill=pltTealTint, inner xsep=2.5pt, inner ysep=1.2pt, align=center,
-      font=\sffamily\fontsize{6.8}{8.0}\selectfont, text=pltInk] at (12.36,5.42) {Permit\\[-0.5pt]bus};
-
-\draw[pltInk, line width=0.82pt, ->] (15.475,3.32) -- (15.475,2.30);
-\node[anchor=west, font=\sffamily\fontsize{6.8}{8.0}\selectfont, text=pltSub] at (15.65,2.82) {Brake or entry};
-
-\draw[pltRed, line width=1.15pt, dash pattern=on 4pt off 2.2pt] (13.10,2.22) -- (17.85,2.22);
-\foreach \xx in {13.25,13.60,13.95,14.30,14.65,15.00,15.35,15.70,16.05,16.40,16.75,17.10,17.45,17.75}{
-  \draw[pltRed!45, line width=0.45pt] (\xx,2.22) -- (\xx-0.14,2.04);
-}
-\node[anchor=north, font=\sffamily\fontsize{7.5}{8.8}\bfseries\selectfont, text=pltRed] at (15.475,1.86) {Physical corridor boundary};
-
-\draw[pltRule, line width=0.55pt] (-4.30,1.08) -- (18.15,1.08);
-\node[anchor=west, font=\sffamily\fontsize{7.5}{8.8}\bfseries\selectfont, text=pltBlue] at (-4.24,0.74) {Provider timing};
-\node[anchor=west, font=\sffamily\fontsize{7.1}{8.4}\selectfont, text=pltSub] at (-4.24,0.34) {2 ms clock bound  \textbullet{}  250 ms evidence window  \textbullet{}  500 ms observation};
-
-\node[anchor=west, font=\sffamily\fontsize{7.5}{8.8}\bfseries\selectfont, text=pltTeal] at (7.46,0.74) {Aircraft timing};
-\node[anchor=west, font=\sffamily\fontsize{7.1}{8.4}\selectfont, text=pltSub] at (7.46,0.34) {50 ms checks  \textbullet{}  150 ms modeled brake response};
-
-\end{tikzpicture}%
+\end{tikzpicture}
+%
 }%
 \caption{The terminal uses its preloaded token with one provider. Solid arrows show the exchange with A. Dashed arrows show the alternative through B. Only a signed classical start proof crosses the air--ground link. The FCC retains independent braking authority.}
 \label{fig:architecture}
@@ -404,31 +511,250 @@ In \eqref{eq:corridor}, $\mathsf{Enabled}$ includes a clear inhibit, freshness a
 
 \begin{figure*}[t]
 \centering
-\definecolor{colQ}{RGB}{0,116,104}
-\definecolor{colC}{RGB}{173,72,44}
-\begin{tikzpicture}[x=1.77cm,y=.64cm,font=\sffamily\footnotesize]
-\node[anchor=west,text=colC] at (-.18,1.27) {Negative (pp) --- classical priority higher};
-\node[anchor=east,text=colQ] at (8.45,1.27) {Positive (pp) --- quantum token higher};
-\node at (4.5,.72) {Signed release delay $\Delta_c$ (s)};
-\foreach \v [count=\i] in {0,1,2,3,3.2,3.5,5,$\infty$}
- \node at (\i,0) {\v};
-\node[anchor=east] at (.39,0) {$p$ (\%)};
-\foreach \dist/\row [count=\j] in {
-0/{-0.61,-0.61,-0.61,-0.61,-0.43,1.18,3.15,42.33},
-5/{-0.61,-0.52,-0.42,-0.31,-0.07,1.63,3.80,42.33},
-10/{-0.61,-0.43,-0.23,-0.01,0.28,2.07,4.45,42.33},
-25/{-0.61,-0.16,0.33,0.90,1.33,3.41,6.41,42.32},
-50/{-0.61,0.28,1.27,2.41,3.09,5.65,9.66,42.32}}{
-\node[anchor=east] at (.38,-\j) {\dist};
-\foreach \v [count=\i] in \row {
-\pgfmathtruncatemacro{\shadeval}{min(55,6+13*sqrt(abs(\v)))}
-\ifdim\v pt<0pt\def\cellcolor{colC}\else\def\cellcolor{colQ}\fi
-\fill[\cellcolor!\shadeval!white] (\i-.486,-\j-.47) rectangle (\i+.486,-\j+.47);
-\node at (\i,-\j) {\pgfmathprintnumber[fixed,precision=2,fixed zerofill]{\v}};
-}}
-\draw[black!55,dashed] (7.5,.25)--(7.5,-5.5);
-\draw[black,line width=1.05pt,line join=round] (5.5,-.5)--(5.5,-2.5)--(4.5,-2.5)--(4.5,-3.5)--(2.5,-3.5)--(2.5,-4.5)--(1.5,-4.5)--(1.5,-5.5);
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[x=1cm, y=1cm, font=\sffamily, >=Stealth, every node/.style={inner sep=0pt, outer sep=0pt}]
+
+\definecolor{ink}{RGB}{24,24,24}
+\definecolor{sub}{RGB}{74,80,88}
+\definecolor{mute}{RGB}{138,146,156}
+\definecolor{rulecol}{RGB}{192,198,206}
+\definecolor{negCol}{RGB}{196,82,54}
+\definecolor{posCol}{RGB}{0,124,106}
+\definecolor{posDeep}{RGB}{0,82,74}
+
+\useasboundingbox (-0.05,-0.04) rectangle (14.95,5.58);
+
+% Top spanning headers separating finite signed release vs isolation limit
+\draw[ink!75, line width=0.65pt] (1.28,4.82) -- (12.62,4.82);
+\node[anchor=south, font=\sffamily\fontsize{7.8}{9.0}\bfseries\selectfont, text=ink] at (6.95,4.90) {Finite signed release delay $\Delta_c$ (s)};
+\draw[posCol!85, line width=0.65pt] (13.00,4.82) -- (14.62,4.82);
+\node[anchor=south, font=\sffamily\fontsize{7.8}{9.0}\bfseries\selectfont, text=posCol] at (13.81,4.90) {No release};
+
+% Directional advantage subtitle
+\node[anchor=west, font=\sffamily\fontsize{7.2}{8.2}\selectfont, text=negCol] at (1.28,5.34) {$\leftarrow$ Negative (pp): classical priority higher};
+\node[anchor=east, font=\sffamily\fontsize{7.2}{8.2}\selectfont, text=posCol] at (14.62,5.34) {Positive (pp): quantum token higher $\rightarrow$};
+
+% Column headers
+\node[anchor=center, font=\sffamily\fontsize{7.8}{8.8}\bfseries\selectfont, text=ink] at (2.09,4.56) {0};
+\node[anchor=center, font=\sffamily\fontsize{7.8}{8.8}\bfseries\selectfont, text=ink] at (3.71,4.56) {1};
+\node[anchor=center, font=\sffamily\fontsize{7.8}{8.8}\bfseries\selectfont, text=ink] at (5.33,4.56) {2};
+\node[anchor=center, font=\sffamily\fontsize{7.8}{8.8}\bfseries\selectfont, text=ink] at (6.95,4.56) {3};
+\node[anchor=center, font=\sffamily\fontsize{7.8}{8.8}\bfseries\selectfont, text=ink] at (8.57,4.56) {3.2};
+\node[anchor=center, font=\sffamily\fontsize{7.8}{8.8}\bfseries\selectfont, text=ink] at (10.19,4.56) {3.5};
+\node[anchor=center, font=\sffamily\fontsize{7.8}{8.8}\bfseries\selectfont, text=ink] at (11.81,4.56) {5};
+\node[anchor=center, font=\sffamily\fontsize{7.8}{8.8}\bfseries\selectfont, text=posCol] at (13.81,4.56) {$\infty$};
+
+% Y-axis label and row headers
+\node[anchor=center, rotate=90, font=\sffamily\fontsize{7.8}{8.8}\bfseries\selectfont, text=ink] at (0.28,2.75) {Delayed proofs $p$ (\%)};
+\node[anchor=east, font=\sffamily\fontsize{7.6}{8.6}\selectfont, text=ink] at (1.10,3.99) {0};
+\node[anchor=east, font=\sffamily\fontsize{7.6}{8.6}\selectfont, text=ink] at (1.10,3.37) {5};
+\node[anchor=east, font=\sffamily\fontsize{7.6}{8.6}\selectfont, text=ink] at (1.10,2.75) {10};
+\node[anchor=east, font=\sffamily\fontsize{7.6}{8.6}\selectfont, text=ink] at (1.10,2.13) {25};
+\node[anchor=east, font=\sffamily\fontsize{7.6}{8.6}\selectfont, text=ink] at (1.10,1.51) {50};
+
+% Heatmap cells with WCAG luminance-adaptive text color (uniform font weight across finite grid)
+\definecolor{c00}{RGB}{222,159,144}
+\fill[c00] (1.28,3.68) rectangle (2.90,4.30);
+\draw[white, line width=0.95pt] (1.28,3.68) rectangle (2.90,4.30);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (2.09,3.99) {$-$0.61};
+\definecolor{c01}{RGB}{222,159,144}
+\fill[c01] (2.90,3.68) rectangle (4.52,4.30);
+\draw[white, line width=0.95pt] (2.90,3.68) rectangle (4.52,4.30);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (3.71,3.99) {$-$0.61};
+\definecolor{c02}{RGB}{222,159,144}
+\fill[c02] (4.52,3.68) rectangle (6.14,4.30);
+\draw[white, line width=0.95pt] (4.52,3.68) rectangle (6.14,4.30);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (5.33,3.99) {$-$0.61};
+\definecolor{c03}{RGB}{222,159,144}
+\fill[c03] (6.14,3.68) rectangle (7.76,4.30);
+\draw[white, line width=0.95pt] (6.14,3.68) rectangle (7.76,4.30);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (6.95,3.99) {$-$0.61};
+\definecolor{c04}{RGB}{228,177,165}
+\fill[c04] (7.76,3.68) rectangle (9.38,4.30);
+\draw[white, line width=0.95pt] (7.76,3.68) rectangle (9.38,4.30);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (8.57,3.99) {$-$0.43};
+\definecolor{c05}{RGB}{207,230,227}
+\fill[c05] (9.38,3.68) rectangle (11.00,4.30);
+\draw[white, line width=0.95pt] (9.38,3.68) rectangle (11.00,4.30);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (10.19,3.99) {$+$1.18};
+\definecolor{c06}{RGB}{168,210,204}
+\fill[c06] (11.00,3.68) rectangle (12.62,4.30);
+\draw[white, line width=0.95pt] (11.00,3.68) rectangle (12.62,4.30);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (11.81,3.99) {$+$3.15};
+\definecolor{c07}{RGB}{0,82,74}
+\fill[c07] (13.00,3.68) rectangle (14.62,4.30);
+\draw[white, line width=0.95pt] (13.00,3.68) rectangle (14.62,4.30);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\bfseries\selectfont, text=white] at (13.81,3.99) {$+$42.33};
+\definecolor{c10}{RGB}{222,159,144}
+\fill[c10] (1.28,3.06) rectangle (2.90,3.68);
+\draw[white, line width=0.95pt] (1.28,3.06) rectangle (2.90,3.68);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (2.09,3.37) {$-$0.61};
+\definecolor{c11}{RGB}{225,168,154}
+\fill[c11] (2.90,3.06) rectangle (4.52,3.68);
+\draw[white, line width=0.95pt] (2.90,3.06) rectangle (4.52,3.68);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (3.71,3.37) {$-$0.52};
+\definecolor{c12}{RGB}{229,178,166}
+\fill[c12] (4.52,3.06) rectangle (6.14,3.68);
+\draw[white, line width=0.95pt] (4.52,3.06) rectangle (6.14,3.68);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (5.33,3.37) {$-$0.42};
+\definecolor{c13}{RGB}{233,191,181}
+\fill[c13] (6.14,3.06) rectangle (7.76,3.68);
+\draw[white, line width=0.95pt] (6.14,3.06) rectangle (7.76,3.68);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (6.95,3.37) {$-$0.31};
+\definecolor{c14}{RGB}{246,229,225}
+\fill[c14] (7.76,3.06) rectangle (9.38,3.68);
+\draw[white, line width=0.95pt] (7.76,3.06) rectangle (9.38,3.68);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (8.57,3.37) {$-$0.07};
+\definecolor{c15}{RGB}{197,225,221}
+\fill[c15] (9.38,3.06) rectangle (11.00,3.68);
+\draw[white, line width=0.95pt] (9.38,3.06) rectangle (11.00,3.68);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (10.19,3.37) {$+$1.63};
+\definecolor{c16}{RGB}{158,205,198}
+\fill[c16] (11.00,3.06) rectangle (12.62,3.68);
+\draw[white, line width=0.95pt] (11.00,3.06) rectangle (12.62,3.68);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (11.81,3.37) {$+$3.80};
+\definecolor{c17}{RGB}{0,82,74}
+\fill[c17] (13.00,3.06) rectangle (14.62,3.68);
+\draw[white, line width=0.95pt] (13.00,3.06) rectangle (14.62,3.68);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\bfseries\selectfont, text=white] at (13.81,3.37) {$+$42.33};
+\definecolor{c20}{RGB}{222,159,144}
+\fill[c20] (1.28,2.44) rectangle (2.90,3.06);
+\draw[white, line width=0.95pt] (1.28,2.44) rectangle (2.90,3.06);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (2.09,2.75) {$-$0.61};
+\definecolor{c21}{RGB}{228,177,165}
+\fill[c21] (2.90,2.44) rectangle (4.52,3.06);
+\draw[white, line width=0.95pt] (2.90,2.44) rectangle (4.52,3.06);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (3.71,2.75) {$-$0.43};
+\definecolor{c22}{RGB}{237,202,193}
+\fill[c22] (4.52,2.44) rectangle (6.14,3.06);
+\draw[white, line width=0.95pt] (4.52,2.44) rectangle (6.14,3.06);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (5.33,2.75) {$-$0.23};
+\definecolor{c23}{RGB}{252,247,246}
+\fill[c23] (6.14,2.44) rectangle (7.76,3.06);
+\draw[white, line width=0.95pt] (6.14,2.44) rectangle (7.76,3.06);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (6.95,2.75) {$-$0.01};
+\definecolor{c24}{RGB}{235,245,243}
+\fill[c24] (7.76,2.44) rectangle (9.38,3.06);
+\draw[white, line width=0.95pt] (7.76,2.44) rectangle (9.38,3.06);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (8.57,2.75) {$+$0.28};
+\definecolor{c25}{RGB}{187,220,216}
+\fill[c25] (9.38,2.44) rectangle (11.00,3.06);
+\draw[white, line width=0.95pt] (9.38,2.44) rectangle (11.00,3.06);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (10.19,2.75) {$+$2.07};
+\definecolor{c26}{RGB}{148,200,193}
+\fill[c26] (11.00,2.44) rectangle (12.62,3.06);
+\draw[white, line width=0.95pt] (11.00,2.44) rectangle (12.62,3.06);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (11.81,2.75) {$+$4.45};
+\definecolor{c27}{RGB}{0,82,74}
+\fill[c27] (13.00,2.44) rectangle (14.62,3.06);
+\draw[white, line width=0.95pt] (13.00,2.44) rectangle (14.62,3.06);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\bfseries\selectfont, text=white] at (13.81,2.75) {$+$42.33};
+\definecolor{c30}{RGB}{222,159,144}
+\fill[c30] (1.28,1.82) rectangle (2.90,2.44);
+\draw[white, line width=0.95pt] (1.28,1.82) rectangle (2.90,2.44);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (2.09,2.13) {$-$0.61};
+\definecolor{c31}{RGB}{240,212,205}
+\fill[c31] (2.90,1.82) rectangle (4.52,2.44);
+\draw[white, line width=0.95pt] (2.90,1.82) rectangle (4.52,2.44);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (3.71,2.13) {$-$0.16};
+\definecolor{c32}{RGB}{233,243,242}
+\fill[c32] (4.52,1.82) rectangle (6.14,2.44);
+\draw[white, line width=0.95pt] (4.52,1.82) rectangle (6.14,2.44);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (5.33,2.13) {$+$0.33};
+\definecolor{c33}{RGB}{214,234,231}
+\fill[c33] (6.14,1.82) rectangle (7.76,2.44);
+\draw[white, line width=0.95pt] (6.14,1.82) rectangle (7.76,2.44);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (6.95,2.13) {$+$0.90};
+\definecolor{c34}{RGB}{203,228,225}
+\fill[c34] (7.76,1.82) rectangle (9.38,2.44);
+\draw[white, line width=0.95pt] (7.76,1.82) rectangle (9.38,2.44);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (8.57,2.13) {$+$1.33};
+\definecolor{c35}{RGB}{164,208,202}
+\fill[c35] (9.38,1.82) rectangle (11.00,2.44);
+\draw[white, line width=0.95pt] (9.38,1.82) rectangle (11.00,2.44);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (10.19,2.13) {$+$3.41};
+\definecolor{c36}{RGB}{122,187,177}
+\fill[c36] (11.00,1.82) rectangle (12.62,2.44);
+\draw[white, line width=0.95pt] (11.00,1.82) rectangle (12.62,2.44);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (11.81,2.13) {$+$6.41};
+\definecolor{c37}{RGB}{0,82,74}
+\fill[c37] (13.00,1.82) rectangle (14.62,2.44);
+\draw[white, line width=0.95pt] (13.00,1.82) rectangle (14.62,2.44);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\bfseries\selectfont, text=white] at (13.81,2.13) {$+$42.32};
+\definecolor{c40}{RGB}{222,159,144}
+\fill[c40] (1.28,1.20) rectangle (2.90,1.82);
+\draw[white, line width=0.95pt] (1.28,1.20) rectangle (2.90,1.82);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (2.09,1.51) {$-$0.61};
+\definecolor{c41}{RGB}{235,245,243}
+\fill[c41] (2.90,1.20) rectangle (4.52,1.82);
+\draw[white, line width=0.95pt] (2.90,1.20) rectangle (4.52,1.82);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (3.71,1.51) {$+$0.28};
+\definecolor{c42}{RGB}{205,229,226}
+\fill[c42] (4.52,1.20) rectangle (6.14,1.82);
+\draw[white, line width=0.95pt] (4.52,1.20) rectangle (6.14,1.82);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (5.33,1.51) {$+$1.27};
+\definecolor{c43}{RGB}{181,217,212}
+\fill[c43] (6.14,1.20) rectangle (7.76,1.82);
+\draw[white, line width=0.95pt] (6.14,1.20) rectangle (7.76,1.82);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (6.95,1.51) {$+$2.41};
+\definecolor{c44}{RGB}{169,211,205}
+\fill[c44] (7.76,1.20) rectangle (9.38,1.82);
+\draw[white, line width=0.95pt] (7.76,1.20) rectangle (9.38,1.82);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (8.57,1.51) {$+$3.09};
+\definecolor{c45}{RGB}{132,192,183}
+\fill[c45] (9.38,1.20) rectangle (11.00,1.82);
+\draw[white, line width=0.95pt] (9.38,1.20) rectangle (11.00,1.82);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (10.19,1.51) {$+$5.65};
+\definecolor{c46}{RGB}{85,168,156}
+\fill[c46] (11.00,1.20) rectangle (12.62,1.82);
+\draw[white, line width=0.95pt] (11.00,1.20) rectangle (12.62,1.82);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\selectfont, text=ink] at (11.81,1.51) {$+$9.66};
+\definecolor{c47}{RGB}{0,82,74}
+\fill[c47] (13.00,1.20) rectangle (14.62,1.82);
+\draw[white, line width=0.95pt] (13.00,1.20) rectangle (14.62,1.82);
+\node[anchor=center, font=\sffamily\fontsize{7.5}{8.5}\bfseries\selectfont, text=white] at (13.81,1.51) {$+$42.32};
+
+% Crisp framing around finite block and separated isolation column
+\draw[rulecol, line width=0.55pt] (1.28,1.20) rectangle (12.62,4.30);
+\draw[posCol!65, line width=0.60pt] (13.00,1.20) rectangle (14.62,4.30);
+\draw[mute, line width=0.65pt, dash pattern=on 2.6pt off 2.0pt] (12.81,1.12) -- (12.81,4.72);
+
+% Zero-crossing sign boundary staircase
+\draw[ink, line width=1.45pt, line join=miter] (9.38,4.30) -- (9.38,3.06) -- (7.76,3.06) -- (7.76,2.44) -- (4.52,2.44) -- (4.52,1.82) -- (2.90,1.82) -- (2.90,1.20);
+
+% Bottom continuous diverging colorbar with extend='max' saturation cap (matching V2 Fig. 5 scaling)
+\draw[ink, line width=1.40pt] (1.28,0.84) -- (1.72,0.84);
+\node[anchor=west, font=\sffamily\fontsize{6.7}{7.7}\selectfont, text=sub] at (1.82,0.84) {Sign-change boundary (0 pp)};
+\node[anchor=east, font=\sffamily\fontsize{6.6}{7.6}\itshape\selectfont, text=sub] at (14.62,0.84) {Color intensity: $\min(1, |g|/s)^{0.6}$ ($s=0.62$ neg., $22$ pos., matching Fig.~5)};
+\node[anchor=west, font=\sffamily\fontsize{7.1}{8.1}\bfseries\selectfont, text=ink] at (1.28,0.47) {Entry difference (pp)};
+\shade[left color=negCol!56!white, right color=white] (4.55,0.36) rectangle (6.75,0.58);
+\shade[left color=white, right color=posCol!82!white] (6.75,0.36) rectangle (12.44,0.58);
+\shade[left color=posCol!82!white, right color=posDeep] (12.44,0.36) rectangle (14.34,0.58);
+\fill[posDeep] (14.34,0.36) -- (14.62,0.47) -- (14.34,0.58) -- cycle;
+\draw[ink!65, line width=0.50pt] (4.55,0.36) -- (14.34,0.36) -- (14.62,0.47) -- (14.34,0.58) -- (4.55,0.58) -- cycle;
+\draw[ink, line width=0.75pt] (6.75,0.32) -- (6.75,0.62);
+\draw[ink!70, line width=0.45pt] (4.55,0.36) -- (4.55,0.30);
+\node[anchor=north, font=\sffamily\fontsize{6.6}{7.6}\selectfont, text=sub] at (4.55,0.26) {$-$0.62};
+\draw[ink!70, line width=0.45pt] (5.33,0.36) -- (5.33,0.30);
+\node[anchor=north, font=\sffamily\fontsize{6.6}{7.6}\selectfont, text=sub] at (5.33,0.26) {$-$0.3};
+\draw[ink!70, line width=0.45pt] (6.75,0.36) -- (6.75,0.30);
+\node[anchor=north, font=\sffamily\fontsize{6.6}{7.6}\selectfont, text=sub] at (6.75,0.26) {0};
+\draw[ink!70, line width=0.45pt] (7.94,0.36) -- (7.94,0.30);
+\node[anchor=north, font=\sffamily\fontsize{6.6}{7.6}\selectfont, text=sub] at (7.94,0.26) {$+$1};
+\draw[ink!70, line width=0.45pt] (9.05,0.36) -- (9.05,0.30);
+\node[anchor=north, font=\sffamily\fontsize{6.6}{7.6}\selectfont, text=sub] at (9.05,0.26) {$+$3};
+\draw[ink!70, line width=0.45pt] (10.23,0.36) -- (10.23,0.30);
+\node[anchor=north, font=\sffamily\fontsize{6.6}{7.6}\selectfont, text=sub] at (10.23,0.26) {$+$6};
+\draw[ink!70, line width=0.45pt] (11.48,0.36) -- (11.48,0.30);
+\node[anchor=north, font=\sffamily\fontsize{6.6}{7.6}\selectfont, text=sub] at (11.48,0.26) {$+$10};
+\draw[ink!70, line width=0.45pt] (12.78,0.36) -- (12.78,0.30);
+\node[anchor=north, font=\sffamily\fontsize{6.6}{7.6}\selectfont, text=sub] at (12.78,0.26) {$+$15};
+\draw[ink!70, line width=0.45pt] (14.34,0.36) -- (14.34,0.30);
+\node[anchor=north, font=\sffamily\fontsize{6.6}{7.6}\selectfont, text=sub] at (14.34,0.26) {$\ge\!+$22};
+
 \end{tikzpicture}
+%
+}%
 \caption{Entry probability difference at 120~m in percentage points, Profile 1 minus randomized priority. A fraction $p$ of status proofs incur an extra 3~s on a synthetic downlink with baseline 95th percentile 152.88~ms. The staircase separates sampled signs. With no release ($\infty$), the priority path remains available. Columns are discrete scenarios.}
 \label{fig:map}
 \end{figure*}
