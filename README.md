@@ -34,6 +34,7 @@ If you use the code or data, please cite the following paper:
 ## Quick Links
 
 + [Overview](#overview)
++ [v2.3 Submission Revision](#v23-submission-revision)
 + [Requirements](#requirements)
 + [Data Preparation](#data-preparation)
 + [Experiments](#experiments)
@@ -52,7 +53,22 @@ An unmanned aerial vehicle (UAV) approaching a controlled corridor may have to c
 
 飞机在必须制动前，还能等待两家服务商协调多久？本研究将地面 BB84 量子授权与经典分区航电飞控相结合，严格区分服务域重复启动与飞机实际进入走廊两类事件；无人机无需机载量子硬件，仅通过空地链路接收经典签名证明，并由受保护飞控独立完成安全制动监测、持久撤权与几何包络核验。
 
-You can find the latest preprint on [Zenodo (V2)](https://doi.org/10.5281/zenodo.25740351) (all versions: [10.5281/zenodo.25489639](https://doi.org/10.5281/zenodo.25489639)) or compile the repository manuscript [manuscript/Draf.tex](manuscript/Draf.tex) directly.
+You can find the latest preprint on [Zenodo (V2)](https://doi.org/10.5281/zenodo.25740351) (all versions: [10.5281/zenodo.25489639](https://doi.org/10.5281/zenodo.25489639)), open the latest [v2.3 submission PDF](submissions/v2.3/manuscript/v2.3/Draf-v2.3.pdf), or compile the earlier baseline manuscript [manuscript/Draf.tex](manuscript/Draf.tex) directly.
+
+## v2.3 Submission Revision
+
+[Paper and supplement (v2.3 PDF)](submissions/v2.3/manuscript/v2.3/Draf-v2.3.pdf) · [Anonymous PDF](submissions/v2.3/manuscript/v2.3/Draf-v2.3-anonymous.pdf) · [LaTeX source](submissions/v2.3/manuscript/v2.3/Draf-v2.3.tex) · [Revision notes](submissions/v2.3/manuscript/v2.3/REVISION-v2.3.md) · [Reproduction guide](submissions/v2.3/README.md)
+
+The isolated `submissions/v2.3/` directory preserves the complete v2.3 submission manuscript, 120 m nonlinear 6-DoF tailwind flight evaluation, noisy BB84 bounds ($\varepsilon = 10^{-7}$, 2,048-qubit Profile 1 and 384-qubit complementary token, $>80.99\%$ entry lower bound), and SHA-256 verified replay pipeline. Run the v2.3 verification from `submissions/v2.3` in a Python 3.12 virtual environment:
+
+`submissions/v2.3/` 独立目录完整归档了 v2.3 投稿修订版论文、120 m 顺风 6-DoF 非线性飞行评估、高噪声量子边界与完整复现脚本。请在 Python 3.12 虚拟环境中进入该目录运行校验（下方的 Main Results 与 `scripts/` 保留早期预印本基线工作流）：
+
+```bash
+cd submissions/v2.3
+shasum -a 256 -c manuscript/v2.3/REPLAY.sha256
+python -m pip install -r quantum_avionics/reproduce/requirements.txt
+python -B manuscript/v2.3/reproduce.py
+```
 
 ## Requirements
 
@@ -174,9 +190,10 @@ For detailed per-script documentation, see [quantum_avionics/reproduce/README.md
 
 ```text
 Quantum-Authentication-on-UAV/
-├── figs/                          # Overview and main result figures (Fig. 1 & Fig. 2)
-├── scripts/                       # One-command reproduction entrypoints (Bash wrappers)
-├── manuscript/                    # IEEE T-ASE LaTeX source (Draf.tex), IEEEtran.cls, build guide
+├── figs/                          # Overview and main result figures (Fig. 1 & Fig. 2 PNGs, vector PDFs, TikZ sources & generator)
+├── submissions/v2.3/              # Isolated v2.3 submission revision (Draf-v2.3.tex/pdf, 6-DoF flight eval, REPLAY.sha256)
+├── scripts/                       # One-command reproduction entrypoints for baseline workflow (Bash wrappers)
+├── manuscript/                    # Earlier baseline IEEE T-ASE LaTeX source (Draf.tex), IEEEtran.cls, build guide
 ├── matlab/                        # Standalone 1D predictive command-governor experiment (Section S12)
 ├── quantum_avionics/              # Core Python implementation, frozen/archived data, proofs & tests
 │   ├── reproduce/                 # Verification suite, replay scripts, expected_results/, frozen/
